@@ -1,0 +1,2251 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">    
+  <title>Catalogue</title>
+  <link href="https://www.aht.li/3839602/nr-icon.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Montserrat:ital,wght@0,100..900;1,100..900&family=Oswald:wght@200..700&display=swap" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+  <style>
+  /***** Couleurs *****/
+ :root {
+  --jour: #C1A18B;
+  --nuit: #2B2732;
+  --jour2: #D9C6B9;
+  --nuit2: #3C3942;
+  --jour3: #9A7F6E;
+  --nuit3: #17161B;
+  
+  --jour-texte: #151414;
+  --nuit-texte: #E6E2E2;
+  
+  --jour-opacity1: rgba(236, 222, 212, 0.50);
+  --nuit-opacity1: rgba(31, 30, 33, 0.50);
+  --jour-opacity2: rgba(255, 255, 255, 0.35);
+  --nuit-opacity2: rgba(0, 0, 0, 0.35);
+  --jour-opacity3: rgba(255, 255, 255, 0.70);
+  --nuit-opacity3: rgba(0, 0, 0, 0.70);
+  --jour-opacity4: rgba(255, 255, 255, 0.30);
+  --nuit-opacity4: rgba(0, 0, 0, 0.30);
+  --jour-opacity5: rgba(255, 255, 255, 0.50);
+  --nuit-opacity5: rgba(0, 0, 0, 0.50);
+  --jour-opacity6: rgba(255, 255, 255, 0.20);
+  --nuit-opacity6: rgba(0, 0, 0, 0.20);
+  --jour-opacity7: rgba(255, 255, 255, 0.25);
+  --nuit-opacity7: rgba(0, 0, 0, 0.25);
+  --jour-opacity8: rgba(255, 255, 255, 0.15);
+  --nuit-opacity8: rgba(0, 0, 0, 0.15);
+  
+  --jour-gradient: linear-gradient(to right, #B7713B 0%, #C9A44B 50%, #878D5B 100%);
+  --nuit-gradient: linear-gradient(to right, #6A5A7C 0%, #47506F 50%, #98384F 100%);
+  --jour-gradient2: linear-gradient(90deg, #878D5B 0%, #C9A44B 50%, #B7713B 100%);
+  --nuit-gradient2: linear-gradient(90deg, #98384F 0%, #47506F 50%, #6A5A7C 100%);
+  --jour-gradient3: linear-gradient(270deg, #878D5B 0%, #C9A44B 50%, #B7713B 100%);
+  --nuit-gradient3: linear-gradient(270deg, #98384F 0%, #47506F 50%, #6A5A7C 100%);
+  --jour-gradient4: linear-gradient(275deg, #B7713B -2.28%, #C9A44B 48.86%, #878D5B 100%);
+  --nuit-gradient4: linear-gradient(275deg, #6A5A7C -2.28%, #47506F 48.86%, #98384F 100%);
+  
+  --jour-lien: #862727;
+  --nuit-lien: #7A88B7;
+  
+  --vert: #878D5B;
+  --jaune: #C9A44B;
+  --orange: #B7713B;
+  
+  --rouge: #98384F;
+  --gris: #47506F;
+  --violet: #6A5A7C;
+  
+  --averos: #4D82AE;
+  --kierm: #5B8955;
+  --fehor: #BB673A;
+  --vagabonds: #715885;
+}
+
+  /*****FONT*****/
+@font-face {
+  font-family: fontello; 
+  font-style: normal; 
+  font-weight: 500; 
+  src: url('https://cdn.jsdelivr.net/gh/Pandariesw/TOY/ICON/sparkle.ttf');
+}
+
+@font-face {
+  font-family: Aesthetic; 
+  font-style: normal; 
+  font-weight: 500; 
+  src: url('https://cdn.jsdelivr.net/gh/Pandariesw/TOY/ICON/Aesthetic.ttf');
+}
+   
+  /*****GENERAL*****/
+    html {
+    min-height: 100%;
+    }
+    body {
+  background: 
+    url(https://2img.net/i.imgur.com/m3yMETJ.png),
+    linear-gradient(0deg, #D9C6B9 0%, #dbcabe 100%);
+  background-size: cover, cover;
+  background-repeat: no-repeat, no-repeat;
+  background-blend-mode: overlay;
+}
+
+.night-mode {
+  color: var(--nuit-texte);
+  background:
+    url(https://2img.net/i.imgur.com/njJ9Wly.png),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.15)),
+    #211F25;
+  background-size: cover, cover, cover;
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-blend-mode: lighten;
+}
+    body {
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    line-height: 19px;
+    margin: 0!important; 
+    font-weight: 400; 
+    color: var(--jour-texte); 
+    }
+    .night-mode {
+    color: var(--nuit-texte);
+    }
+    * {
+    box-sizing: border-box;
+    scrollbar-width: thin;
+    }
+    
+    #toggle-theme-btn {
+    background: var(--jour);
+    border: none;
+    cursor: pointer;
+    font-size: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    position: absolute;
+    left: 30px;
+    position: fixed;
+    }
+    .night-mode #toggle-theme-btn {
+    background: var(--nuit);
+    color: var(--nuit-texte);
+    }
+    #toggle-theme-btn span {
+    transition: opacity 0.3s ease;
+    }
+    #toggle-theme-btn span div {
+    display: flex;
+    width: 45px;
+    height: 45px;
+    padding: 10px;
+    justify-content: center;
+    align-items: center;
+    }
+    #icon-sun, #icon-moon {
+    font-size: 24px;
+    }
+    
+  /*****CUSTOM*****/
+    .bestiaire {
+    width: 1200px;
+    align-items: flex-start;
+    margin: 50px auto 50px auto;
+    display: flex;
+    gap: 25px;
+    }
+    .filters {
+    width: 295px;
+    position: fixed;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
+    padding: 25px;
+    background: var(--jour);
+    border-radius: 5px;
+    }
+    .night-mode .filters, .night-mode .creature {
+    background: var(--nuit);
+    }
+    .filter-label {
+    border-radius: 5px;
+    text-align: right;
+    padding: 20px 15px 10px 15px;
+    width: 100%;
+    display: block;
+    margin: 0 0 10px 0;
+    }
+    .filter-label h2 {
+    font-family: Aesthetic;
+    font-size: 30px;
+    line-height: 30px;
+    font-weight: 400;
+    font-style: normal;
+    margin: 0;
+    display: block;
+    }
+    /* Couleurs des titres de filtres (et des boutons actifs), en rotation :
+       Recherche, Région, Nature, Dangerosité, Domptables */
+    .search .filter-label,
+    .danger .filter-label, .danger .filter-buttons button.active {
+    background: var(--jaune);
+    }
+    .region .filter-label, .region .filter-buttons button.active,
+    .dompta .filter-label, .dompta .filter-buttons button.active {
+    background: var(--orange);
+    }
+    .nature .filter-label, .nature .filter-buttons button.active {
+    background: var(--vert);
+    }
+    .night-mode .search .filter-label,
+    .night-mode .danger .filter-label, .night-mode .danger .filter-buttons button.active {
+    background: var(--rouge);
+    }
+    .night-mode .region .filter-label, .night-mode .region .filter-buttons button.active,
+    .night-mode .dompta .filter-label, .night-mode .dompta .filter-buttons button.active {
+    background: var(--gris);
+    }
+    .night-mode .nature .filter-label, .night-mode .nature .filter-buttons button.active {
+    background: var(--violet);
+    }
+    .filter-group {
+      margin-bottom: 10px;
+    }
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-buttons button {
+    padding: 15px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: background 0.3s;
+    flex: 1;
+    background: var(--jour3);
+    border: none;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+    white-space: nowrap;
+    }
+    .night-mode .filter-buttons button, .night-mode .flex span div, .night-mode .expand-btn {
+    background: var(--nuit3);
+    color: var(--nuit-texte);
+    }
+    .creature-list {
+    margin: 0 0 0 320px;
+    display: flex;
+    flex-flow: column;
+    gap: 10px;
+    width: 100%;
+    }
+    .creature {
+    background: var(--jour);
+    border-radius: 5px;
+    padding: 25px;
+    width: 100%;
+    display: flex;
+    gap: 15px;
+    }
+    .creature h3 {
+      font-family: Aesthetic;
+    font-size: 40px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 40px;
+    text-transform: uppercase;
+    text-align: right;
+    margin: 0;
+    }
+    .infos {
+    width: 565px;
+    }
+    .hidden {
+      display: none;
+    }
+    .img {
+    width: 250px;
+    height: 124px;
+    border-radius: 5px;
+    background-size: cover;
+    background-position: center;
+    transition: height 0.4s ease;
+    position: relative;
+    }
+    .expanded .img {
+    height: 335px;
+    }
+    .flex {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0 0 0;
+    }
+    .flex span {
+    flex: 1;
+    font-family: "Lisu Bosa";
+    font-size: 19px;
+    font-weight: 800;
+    text-transform: uppercase;
+    }
+    .flex span div {
+    border-radius: 5px;
+    padding: 15px;
+    font-family: Inter;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 19px;
+    background: var(--jour3);
+    text-transform: initial;
+    }
+    .cache span div {
+    display: none;
+    height: 197px;
+    overflow: auto;
+    }
+    .expanded .cache span div {
+    display: block;
+    }
+    
+    /*****BOUTON CACHER*****/
+    .creature {
+    height: 175px;
+    overflow: hidden;
+    transition: height 0.4s ease;
+    position: relative;
+    }
+
+    .creature.expanded {
+    height: 385px;
+    }
+    .expand-btn {
+    background-color: var(--jour3);
+    color: var(--nuit-texte);
+    border: none;
+    padding: 6px 12px;
+    cursor: pointer;
+    font-size: 13px;
+    font-style: normal;
+    font-weight: 600;
+    border-radius: 5px;
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    }
+    
+    .infos a {
+    color: var(--jour-lien);
+    text-decoration: none;
+    }
+    
+    .night-mode .infos a {
+    color: var(--nuit-lien);
+    }
+    
+    .infos div {
+    text-align: justify;
+    }
+
+
+    /*****BOUTON FORUM (repris du Guidebook)*****/
+    .boutonsupp a {
+    cursor: pointer;
+    transition: 0.3s;
+    background: var(--jour);
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: fixed;
+    left: 30px;
+    overflow: hidden;
+    box-shadow: none!important;
+    color: inherit;
+    text-decoration: none;
+    }
+    .night-mode .boutonsupp a {
+    background: var(--nuit);
+    }
+    .boutonsupp a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+    z-index: 0;
+    background: var(--jour-gradient4);
+    }
+    .night-mode .boutonsupp a::before {
+    background: var(--nuit-gradient4);
+    }
+    .boutonsupp a:hover::before {
+    opacity: 1;
+    }
+    .boutonsupp a span {
+    z-index: 1;
+    position: relative;
+    }
+    sparkle::after {
+    content: '\e801';
+    font-family: fontello;
+    color: var(--orange);
+    font-size: 18px;
+    }
+    .night-mode sparkle::after {
+    color: var(--violet);
+    }
+
+    /*****RECHERCHE*****/
+    .search-input {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 5px;
+    background: var(--jour3);
+    color: var(--jour-texte);
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 500;
+    outline: none;
+    }
+    .search-input::placeholder {
+    color: var(--jour-texte);
+    opacity: 0.6;
+    }
+    .night-mode .search-input {
+    background: var(--nuit3);
+    color: var(--nuit-texte);
+    }
+    .night-mode .search-input::placeholder {
+    color: var(--nuit-texte);
+    }
+    mark.search-hit {
+    background: var(--nuit);
+    color: var(--nuit-texte);
+    border-radius: 3px;
+    padding: 0 2px;
+    }
+    .night-mode mark.search-hit {
+    background: var(--jaune);
+    color: var(--jour-texte);
+    }
+    .no-result {
+    background: var(--jour);
+    border-radius: 5px;
+    padding: 25px;
+    width: 100%;
+    text-align: center;
+    font-weight: 500;
+    }
+    .night-mode .no-result {
+    background: var(--nuit);
+    }
+  </style>
+</head>
+<body>
+  <div id="theme-toggle">
+    <button id="toggle-theme-btn">
+      <span class="icon-sun"><div><i class="fa-solid fa-moon"></i></div></span><span class="icon-moon" style="display: none;"><div><i class="fa-solid fa-sun"></i></div></span>
+    </button>
+  </div>
+  
+  <div class="tab boutonsupp">
+<a href="https://orodia.forumactif.com/" target="_blank" class="tablinks" style="top: 110px;">
+    <span style="font-family: Lisu Bosa;"><sparkle style="font-size:24px; color:#dca30b;"></sparkle> Accéder au forum</span>
+</a>
+</div><div class="tab boutonsupp">
+<a href="https://orodia.forumactif.com/h2-guidebook" target="_blank" class="tablinks" style="top: 160px;">
+<span style="font-family: Lisu Bosa;">
+<sparkle style="font-size:24px; color:#dca30b;"></sparkle> Guidebook</span>
+</a>
+</div><div class="tab boutonsupp">
+<a href="https://orodia.forumactif.com/h11-map" target="_blank" class="tablinks" style="top: 210px;">
+<span style="font-family: Lisu Bosa;">
+<sparkle style="font-size:24px; color:#dca30b;"></sparkle> Carte du monde</span>
+</a>
+</div>
+
+  <div class="bestiaire">
+
+  <div class="filters">
+    <div class="filter-group search">
+      <span class="filter-label"><h2>RechercHe</h2></span>
+      <input type="text" id="searchInput" class="search-input" placeholder="Nom, mot-clé…" autocomplete="off">
+    </div>
+    <div class="filter-group region">
+      <span class="filter-label"><h2>RégiOn</h2></span>
+      <div class="filter-buttons" id="regionButtons">
+        <button data-value="Kierm">Kierm</button>
+        <button data-value="Averos">Averos</button>
+        <button data-value="Fehor">Fehor</button>
+        <button data-value="Nouveau continent">Nouveau continent</button>
+      </div>
+    </div>
+    <div class="filter-group nature">
+      <span class="filter-label"><h2>NATURE</h2></span>
+      <div class="filter-buttons" id="typeButtons">
+        <button data-value="Creatures">Créatures</button>
+        <button data-value="Vegetaux">Végétaux</button>
+        <button data-value="Minerais">Minerais</button>
+      </div>
+    </div>
+    <div class="filter-group danger">
+      <span class="filter-label"><h2>DangerOsité</h2></span>
+      <div class="filter-buttons" id="dangerButtons">
+        <button data-value="Inoffensif">Inoffensif</button>
+        <button data-value="Faible">Faible</button>
+        <button data-value="Moyen">Moyen</button>
+        <button data-value="Élevée">Élevée</button>
+      </div>
+    </div>
+    <div class="filter-group dompta">
+      <span class="filter-label"><h2>dOMPTABLES</h2></span>
+      <div class="filter-buttons" id="domptabiliteButtons">
+        <button data-value="Monture">Monture</button>
+        <button data-value="Non domptable">Non domptable</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="creature-list" id="creatureList">
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Kierm" data-type="Vegetaux">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/rc6Dq33.png);"></div>
+      <div class="infos">
+        <h3>Alhéli</h3>
+        <div class="flex">
+          <span>Région <div>Désert de Kierm</div></span>
+          <span>Nature <div>Végétal</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> L'alhéli est une plante basse aux feuilles épaisses et nervurées, couvertes d'une fine pellicule cireuse. 
+            Elle pousse en petites grappes sur des terrains secs et très minéralisés. Ses fleurs, d'un jaune lumineux presque doré, s'ouvrent 
+            uniquement lorsque la température dépasse 40°C. L'intérieur de ses bulbes contient un gaz naturel extrêmement léger, issu d'un 
+            processus chimique rare qui combine photosynthèse et fermentation. Chaque plante ne combine qu'une infime quantité de gaz, et 
+            il faut en récolter des centaines pour espérer obtenir une quantité suffisante pour remplir un ballon d'une Jonque de Vent. 
+            Ces plantes ont une durée de vie de trois à quatre mois en saison chaude et sont très fragiles et sensibles à l'humidité. De 
+            par ses propriétés, cette plante est très recherchée et certains herboristes essaient encore à ce jour de construire des serres 
+            pour permettre une exploitation plus intensive des alhéli. Cependant, la plante semble capricieuse et elle ne donne pas autant 
+            de gaz qu'à l'état sauvage.<br/><br/>
+            
+            <b>Effets :</b> Le gaz extrait de ces plantes est plus léger que l'air. Il est aussi inflammable, inodore et incolore. Assez volatile, 
+            il nécessite un stockage rapide après récolte avant de se disperser dans l'air.<br/><br/>
+            
+            <b>Usages :</b> Le gaz de l'alhéli est principalement utilisé pour remplir les ballons des Jonques de Vent. En raison de la faible quantité 
+            de gaz produite par chaque plante et de sa fragilité naturelle, l'exploitation massive de cette plante est très complexe. Il n'est pas 
+            économiquement viable de produire ce gaz en grande quantité sans installations spécialisées, les serres, qui ne donnent même pas le 
+            rendement escompté. Le moindre choc ou perforation des bulbes peut aussi rendre la récolte inutile. Le gaz étant hautement inflammable 
+            à l'état pur, cela impose des protocoles très stricts pour son transport et son stockage et le rend impropre à une utilisation domestique. 
+            Son usage en-dehors des cadres imposés (quasi uniquement pour les Jonques de Vent) est illégal dans toutes les nations, car des accidents 
+            liés à des manipulations amateurs ont provoqué des incendies dévastateurs par le passé.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/P4Njcit.png" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Fehor" data-danger="Moyen" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/cxVHecB.png);"></div>
+      <div class="infos">
+        <h3>Ankyra</h3>
+        <div class="flex">
+          <span>Région <div>Fehor</div></span>
+          <span>Dangerosité <div>Moyen</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 80 ans<br/><br/>
+            
+            <b>Description physique :</b> Longs de 12 mètres, les ankyra sont dotés d’une silhouette filiforme presque reptilienne. Leur manière de nager est très caractéristique, 
+            leur corps se déplace avec une oscillation serpentine et leur tête semble dodeliner dans les ressacs des courants. Malheureusement cette apathie trompeuse se transforme 
+            souvent en accélérations foudroyantes, tout à fait capables de se contorsionner brusquement pour saisir une proie. La tête et le dos des ankyra sont cuirassés de plaques 
+            osseuses, et leur gueule se sépare en quatre parties mobiles cartilagineuses parsemées de dents tranchantes. Le reste de leur corps demeure exposé sous la forme d’une 
+            chair plutôt molle et fragile consacrée à la souplesse de mouvement davantage qu’à la résistance. Les ankyra sont en outre de très belles créatures dont les longues 
+            membranes bioluminescentes s’illuminent et palpitent au rythme de leurs humeurs : elles servent tout autant à attirer près d’eux leurs proies éblouies dans les 
+            profondeurs des océans, tout comme à communiquer avec les autres membres de leur espèce. Les fanions qui ponctuent ces voilures surmontent un exosquelette à l’utilité 
+            très particulière… Les ankyra s’en servent pour détecter les champs électromagnétiques de tout être vivant à plusieurs kilomètres à la ronde, telles d’étranges antennes 
+            aux vibrations à peine perceptibles. Cet atout fait d’eux d’excellents traqueurs, couplé à une vision performante en dépit de leur nature de poisson abyssale une bonne 
+            partie de l’année.<br/><br/>
+            
+            <b>Comportement :</b> Les ankyra sont strictement carnivores et ont la fâcheuse habitude d’avaler plusieurs fois leurs poids en un temps extrêmement réduit si les circonstances le 
+            leur permettent. Rodés à des temps de disette, ils sont de ce fait capables de rester une année complète sans se sustenter. Ils se nourrissent essentiellement de gros poissons, 
+            mais peuvent aller jusqu’à chasser certaines espèces de requins moyens tels que des requins bleus ou des requins citrons. Ces chasses étant cependant plutôt âpres et ardues, 
+            la dépense calorique et les risques encourus sont souvent trop élevés pour l’ankyra, qui privilégiera s’il le peut des proies plus accessibles. Ils manifestent de toute façon 
+            généralement une attitude plutôt flegmatique et indifférente, presque une compagnie amicale, jusqu’à l’instant fatidique où la faim les tenaille : la faim déclenche chez cette 
+            espèce une frénésie alimentaire féroce qu’un être humain non fermement prêt à défendre sa vie ne pourra guère vaincre. Heureusement les spécimens sont rarissimes le long des côtes, 
+            car ils vivent une majeure partie de l’année dans les abysses de l’océan. Ils ne remontent qu’occasionnellement vers la surface, notamment pour se reproduire dans les eaux chaudes 
+            de l’archipel de Galt Rashan, ou lors de fortes pénuries alimentaires dans les fonds océaniques. Ils infestent alors les barrières de coraux de l’archipel et plus rarement les côtes 
+            même de Fehor. Au large, il leur arrive de hanter les flots la nuit sous la coque des navires à la recherche d’âmes égarées ou de restes alimentaires jetés par-dessus bord – la lumière 
+            bioluminescente de leurs voiles se mêlent à l’écume des vagues et dresse sous les bateaux des arabesques hypnotiques. Il est de bon aloi de les ignorer afin de les pousser à aller 
+            chercher pitance ailleurs. Surtout si votre navire chavire aisément.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/6mnXd0r.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+     <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Fehor,Kierm" data-danger="Moyen" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/caePNFz.jpeg);"></div>
+      <div class="infos">
+        <h3>Araignée lys</h3>
+        <div class="flex">
+          <span>Région <div>Fehor et Kierm</div></span>
+          <span>Dangerosité <div>Moyen</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 20 ans<br/><br/>
+            
+            <b>Description physique :</b> L'araignée lys est une créature imposante mesurant environ 3 mètres de haut pour 4 mètres d'envergure, pattes déployées. La partie supérieure de son corps
+            est protégé par un cuir épais et une dense pilosité, la rendant extrêmement difficile à blesser avec des armes tranchantes sur ces zones. En revanche, la peau de son ventre est assez tendre
+            et facile à lacérer. C'est la faille qu'il faut cibler en priorité si vous espérez en occire une.<br/>
+            Elle possède trois paires de pattes, dont deux qui lui permettent de se déplacer sur sa toile et de s'accrocher aux arbres ou aux surfaces rocheuses. Elles sont taillées en pointe et capables
+            de percer une armure de métal de bonne qualité. Cependant, leur forme ne leur donne que peu de mobilité, il est donc assez facile de leur échapper tant qu'on n'est pas en dessous. La dernière
+            paire de pattes, plus petites, est située à l'avant de son corps et ressemble davantage à des bras se terminant par trois épines. Elle les utilise pour transpercer ses proies et les transporter
+            jusqu'à son nid pour les vider de leur sang.<br/>
+            Son arrière-train arbore une gigantesque fleur blanche. Loin d'être un simple ornement, il s'agit d'une véritable fleur, dotée d'étamines et d'un pistil, qui produit son propre pollen. Celle-ci
+            fait office d'organe reproducteur, ce qui caractérise l'araignée lys comme un animal hermaphrodite.<br/>
+            Pour finir, elle dispose sous l'abdomen d'un appendice capable de sécréter une toile aussi résistante que hautement inflammable. Si une simple flammèche suffit à la détruire, toute utilisation 
+            du feu est à proscrire à l'intérieur de son nid, sous peine de déclencher une explosion dévastatrice.<br/><br/>
+            
+            <b>Comportement :</b> En temps normal, cette espèce est assez paisible. Bien qu'elle soit territoriale et prompte à défendre son nid face aux intrus, elle n'attaquera pas si on ne la provoque pas.
+            Son régime alimentaire est d'ailleurs exclusivement composé de fruits et de végétaux.<br/>
+            Toutefois, une fois par an, elle entame son cycle de reproduction et devient alors extrêmement dangereuse. En effet, un mois avant, elle se prépare à un bain de pigmentation (un nom adouci pour
+            désigner une fosse remplie de sang frais), dans lequel elle s'immerge en continu afin de teinter sa fleur par capillarité. Pour l'alimenter, elle traque des animaux assez massifs pour saigner abondamment
+            sur la durée. Préférant le sang frais, elle capture ses proies sans les tuer et les suspend au-dessus d'un bassin creusé par ses soins, les laissant se vider de leur sang petit à petit. Sa fleur ainsi imprégnée
+            attire des insectes qui se chargeront de transporter son pollen vers une autre araignée lys.<br/>
+            Le métabolisme de la créature sécrète naturellement un antiseptique et des anticoagulants qui lui permettent de garder sa fosse propre et le sang fluide. Le liquide qui y stagne est également excellent dans
+            le traitement des blessures.<br/>
+            L'étude de ce monstre révèle que ce bain de sang n'est pas indispensable à l'éclosion de sa fleur. Elle peut très bien s'en passer, même si elle attirera alors moins d'insectes pollinisateurs. Ce comportement macabre
+            s'apparenterait donc davantage à un rituel nuptial qu'à une véritable nécessité biologique.<br/>
+            Une fois le pollen déposé, la fleur se referme et tombe, libérant entre trois à quatre oeufs. Ceux-ci éclosent rapidement afin de donner naissance à des spécimens qui atteignent l'âge adulte en seulement
+            quelques mois. L'araignée lys est une espèce solitaire, la progéniture quittera donc le nid maternel pour aller fonder le sien. C'est généralement durant cette période d'errance et de transition qu'ils sont 
+            le plus vulnérable face aux prédateurs.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/caePNFz.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Fehor" data-type="Minerais">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/UmSC1sB.png);"></div>
+      <div class="infos">
+        <h3>Arkonium</h3>
+        <div class="flex">
+          <span>Région <div>Fehor, profondeurs des mines</div></span>
+          <span>Nature <div>Formation cristalline</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> Les clusters d'Arkonium sont faciles à repérer grâce à leur aspect noir obsidienne parsemé de reflets bleus abysse. 
+            Ils sont trouvables au plafond comme au sol. Des arcs électriques ont la fâcheuse tendance à sauter de pointes en pointes lorsqu'il y a 
+            plusieurs cristaux dans la même grotte. Méfiez-vous des coups de bourre.<br/><br/>
+            
+            <b>Effets :</b> Même si vous ne le savez pas vous apprendrez, à vos dépends, que les cristaux d'Arkonium ont la fâcheuse tendance à se 
+            charger en électricité. Leur structure interne leur permet d'être anormalement sensibles à l'électricité statique présente dans l'air. 
+            Effectuez quelques mouvements autour de vous et le cristal commencera à se charger. Une fois chargé, le courant se comporte comme à 
+            l'accoutumée : attention à vous si vous êtes reliés à la terre, vous pourriez être parcourus d'une sensation assez désagréable.<br/><br/>
+            
+            <b>Usages :</b> L'usage le plus commun provient de certains marchands qui commercialisent des allumes feux composés d'un petit cristal 
+            d'Arkonium entouré d'une corde. Déroulez celle-ci et faites rapidement tourner l'embout à la manière d'une fronde via la corde. Approchez 
+            ensuite le cristal de vos brindilles pour libérer un petit arc électrique, suffisant pour démarrer votre feu.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/736x/38/cf/03/38cf036233e94e6be3bd5c2f07304df7.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Averos" data-danger="Faible" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/UMRtsgT.png);"></div>
+      <div class="infos">
+        <h3>Blomm</h3>
+        <div class="flex">
+          <span>Région <div>Averos</div></span>
+          <span>Dangerosité <div>Faible</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 3 ans<br/><br/>
+            
+            <b>Description physique :</b> Le blomm est un organisme sphérique de 40 à 50 centimètres de diamètre. Cet animal gélatineux, très frustre en apparence, semble constamment se déplacer 
+            de manière hasardeuse. Il ne contient en effet ni squelette ni organe apparent à l’exception d’un noyau central vital pour sa survie. Tant que celui-ci n’est pas détruit, abimé, ou 
+            fendu de quelques manières que ce soit, le blomm est capable de se regénérer quasiment de zéro, et ceci en une poignée de minutes… Dans le cas où son noyau devait atteindre le point 
+            de non-retour l’animal laissera échapper une sorte de soupir et s’affaissera sur lui-même jusqu’à progressivement sécher, définitivement décédé. Malgré l’absence d’un cerveau visible, 
+            ses capacités sensorielles sont extrêmement développées, notamment le toucher, l’odorat ou sa perception de la chaleur ainsi que de la lumière. Il est présumé que ces sens innés l’orientent 
+            en permanence en direction de nouvelles ressources alimentaires à absorber, vers lesquelles ils se déplacent dans un déroutant gondolement plus vif qu’il serait possible de le croire de 
+            prime abord. Le blomm n’est autre qu’un unique estomac transparent protégé par une fine membrane perméable et gélatineuse : une fois en contact avec un obstacle, elle exerce une succion 
+            importante qu’il est ardu de contrer. Là où les minéraux et objets indigérables sont rejetés par spasmes, les êtres vivants restent piégés dans des sucs gastriques très virulents. Le 
+            liquide qui compose les blomm est hautement acide et abrasif – les victimes sont dissoutes en quelques heures seulement. La force exercée par cet estomac est toutefois limitée et s’il 
+            est complexe pour un petit animal de s’extraire, l’exercice ne relève pas tout à fait de l’impossible.<br/><br/>
+            
+            <b>Comportement :</b> Le blomm est omnivore et ne rechigne devant rien de potentiellement vivant. Plantes comme animaux, carcasses ou organismes encore parcourus d’oxygène, tout est absorbé 
+            pour être patiemment digéré. Sa forme molle et sphérique est de ce fait un atout considérable dans les contrées particulièrement hostiles d’Averos, car ni la neige dense ni les falaises 
+            abruptes ne l’empêchent de gondoler jusqu’à sa prochaine destination. Un blomm ne gèle d’ailleurs jamais en dépit des températures négatives, hormis après sa mort. Au regard des 
+            caractéristiques de cette créature, difficile pour l’Homme de se sentir inquiété. Pourtant, cet animal inoffensif possède la fâcheuse tendance à rechercher la compagnie des siens… 
+            Les blomm ont un fort instinct de fourmilière qui les pousse à s’agglutiner en grand nombre jusqu’à former un super organisme à la manière des siphonophores. Ces constructions 
+            cauchemardesques peuvent atteindre plusieurs mètres de diamètre, immense estomac capable de tout dévorer tant qu’il n’est pas stoppé. Les noyaux sont réunis au centre de ce super 
+            organisme, de sorte que le blomm gigantesque ainsi constitué demeure capable de se regénérer à volonté tant que l’ensemble de ses cœurs n’ont pas été détruits. Un fléau pour les cultures, 
+            le gibier imprudent et les locaux trop naïfs.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/bL2Rd1b.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Fehor" data-danger="Faible" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/Don50ax.jpeg);"></div>
+      <div class="infos">
+        <h3>Caldrik</h3>
+        <div class="flex">
+          <span>Région <div>Fehor</div></span>
+          <span>Dangerosité <div>Faible</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 7 ans<br/><br/>
+            
+            <b>Description physique :</b> Le caldrik ressemble à un petit rongeur légèrement plus massif qu’un rat. Au pelage sombre, aux yeux orangés et aux longues épines de la même couleur 
+            incandescente, ils n’ont à première vue pas l’air particulièrement menaçants. Ils vivent dans les plaines et les forêts fehroises où ils suivent un régime nécrophage. 
+            Ils chassent très peu, préférant se nourrir d’animaux déjà morts. Un caldrik possède un bon odorat dont il se sert pour repérer son prochain repas.<br/>
+            Le caldrik dispose sur son dos d’une quinzaine de pics. Chacun d’entre eux est constitué d’une substance susceptible de s'enflammer, et ces créatures sont capables de les propulser un 
+            à un à haute vitesse envers quiconque les menace. Si l’attaque est relativement peu précise, elle est parfois la cause de grands incendies dans les plaines et les forêts fehroises, puisque 
+            lors d’un choc l’épine s’enflamme brusquement et peut ponctuellement laisser échapper des projections enflammées. Elle n’a ensuite plus aucun effet et n’est plus utilisable. 
+            Une fois lancée, une épine de caldrik ne repousse pas. Si la plupart des autres créatures ont appris à éviter les caldriks, et que leur chasse est interdite pour éviter toute 
+            catastrophe écologique, les braconniers n’hésitent pas à essayer de les tuer.<br/>
+            Leurs épines sont en effet très prisées, surtout dans le milieu militaire naval. Elles peuvent être délicatement taillées en pointes de flèches incendiaires, ou encore 
+            réduites en poudre puis mélangées à de la poudre à canon pour la rendre plus efficace et donner une meilleure performance aux canons. Bien que cela a tendance à les abîmer plus rapidement. 
+            Elles ne peuvent être prélevées que d’un spécimen de caldrik mort récemment, et perdent leurs effets dans une gerbe de flammes en cas de choc trop important. Une mauvaise conservation 
+            de cette substance dans un environnement humide ou encore une épine provenant d’un spécimen affamé ou en mauvaise santé enlève aussi toute propriété inflammable à ces épines. 
+            Cela rend leur conservation pendant de longues durées difficiles.<br/><br/>
+            
+            <b>Comportement :</b> Les caldriks sont des créatures solitaires, profitant de l’indifférence ou de la peur de la faune pour errer lascivement à la recherche de leur prochain repas. 
+            Dès qu'ils flairent une charogne, ils se dirigent alors vers celle-ci pour la dévorer et parfois en chasser les autres nécrophages ou prédateurs. Ils ne sont pas 
+            agressifs les uns envers les autres, même lorsque de la nourriture est en jeu, et se repaissent simplement jusqu’à ne rien laisser. Leurs incisives, similaires à celles de rongeurs, 
+            leur permettent d’ailleurs de ronger les os très efficacement.<br/>
+            Lorsqu’une créature n’étant pas un autre caldrik s’approche trop d’eux, ils courbent le dos et présentent leurs épines dorsales tout en émettant un 
+            feulement strident distinctif. C’est le seul et le dernier avertissement avant que le caldrik ne décoche un pic, voire plusieurs, dans la direction l'individu ayant osé l’importuner.<br/>
+            Les femelles caldriks trouvent leur compagnon en général près d’un festin, et mettent alors bas en général un mois plus tard d’une portée de cinq petits environ, qui 
+            naissent sans pics et accompagneront leur mère pendant deux mois avant d’atteindre l’âge adulte et de posséder leurs propres épines dorsales.<br/>
+            Nomades par nature, les caldriks réagissent très mal à la captivité et se laissent en général rapidement dépérir ou deviennent fous et lancent leurs pics de façon aléatoire. 
+            Bien qu'ils parcourent des distances impressionnantes tout au long de leur vie, leurs vitesses de mouvement et de déplacement sont relativement placides et leur rythme de vie 
+            assez lent. Ainsi, malgré l'absence de prédateurs naturels, l’espèce est peu envahissante et se contente de son rôle de chargonard.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/Don50ax.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Averos" data-danger="Moyen" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/r7izbPQ.png);"></div>
+      <div class="infos">
+        <h3>Calruth</h3>
+        <div class="flex">
+          <span>Région <div>Averos</div></span>
+          <span>Dangerosité <div>Moyen</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 115 ans<br/><br/>
+            
+            <b>Description physique :</b> Les calruth sont de véritables forteresses vivantes. Ils ne cessent de croitre tout au long de leur existence et les spécimens peuvent varier d’une vingtaine de 
+            centimètres à plus de 10 mètres de haut parmi les plus anciens. Tout en esbroufe, ces crustacés sont dotés de huit pattes haut perchées, de deux mandibules dentelées extrêmement résistantes et 
+            surtout d’une paire de pinces proéminentes. Ils n’ont pas une très bonne vue, ils se repèrent essentiellement à l’aide d’antennes microscopiques réparties sur leur corps sous la forme de poils 
+            sensoriels principalement massés sur les pattes. Grâce à cette puissante boussole biologique, ils détectent les plus fines vibrations du sol et sont capables de se situer en permanence avec une 
+            incroyable précision, même dans les sous-sols nébuleux de la Morznava. Du fait de leur régime alimentaire inédit, leur carapace se dote progressivement de couches successives en partie minérales 
+            jusqu’à constituer une armure pratiquement impénétrable, bien que très irrégulière. Le haut du dos et les pinces sont tout particulièrement renforcés et viendront à bout de vos meilleures armes 
+            pour les spécimens les plus imposants. Avec les calruth, tout est de toute façon une question d’âge : les plus jeunes sont faibles si ce n’est inoffensifs, a contrario des plus âgés qui sont davantage 
+            à craindre. Leurs mouvements sont cependant d’une lenteur presque risible s’ils n’étaient pas en mesure de vous aplatir l’échine par pur accident, sans même réaliser votre présence. Le plus 
+            remarquable chez eux n’est autre que leur aptitude à agglutiner diverses gemmes rares sur leur carapace. Il y a quelque chose de poétique à observer un spécimen découper avec précision un gisement 
+            de saphir pour en décorer son crâne, avec les mouvements graciles et patients d’une jouvencelle se préparant au bal. Leur salive est d’une composition chimique extrêmement dangereuse pour le vivant, 
+            en cela qu’elle dissout la roche : ils l’utilisent pour fondre les gemmes récupérées à leur corps et se hérissent ainsi de crêtes minérales aussi belles que mortelles.<br/><br/>
+            
+            <b>Comportement :</b> Les calruth sont des crabes purement terrestres à l’étrange régime géophage. Ils prélèvent dans la roche les minéraux nécessaires à leur survie et boivent parfois l’eau issue de 
+            la fonte des neiges ou du ruissellement des pluies pour compléter leur alimentation. Loin d’être des géants placides, ils errent toute leur vie à la recherche de gemmes rares et n’hésitent nullement 
+            à défendre férocement leurs trouvailles. Un calruth ne saurait résister à l’appel d’une pierre précieuse qu’ils n’ont pas leur pareil pour débusquer : les mineurs averans ont parfaitement conscience 
+            de ce fait et tâchent d’exploiter en ce sens les petits spécimens manipulables. Il va de soi que les calruth les plus vieux sont la hantise des locaux, car capables de dévaster des tunnels miniers 
+            entiers ou de provoquer des éboulements. Pourtant, ces derniers ont bien souvent les cristaux les plus rares soigneusement entremêlés à leur carapace… A ce titre l’espèce est également belliqueuse 
+            envers ses propres comparses, par trop attirée par son addiction. Les luttes de territoire et le cannibalisme ne sont guère rares, permettant par ailleurs de réguler naturellement leur nombre. 
+            Attention, les calruth ne parcourent pas uniquement les sous-sols d’Averos. Il arrive d’en trouver sur les côtes, mais aussi en altitude enfouis dans la neige surtout au plus fort de l’hiver, 
+            le temps d’un long sommeil de plusieurs mois. Plusieurs randonneurs trop heureux de découvrir des gisements rares à portée de mains se sont fait sobrement réduire en tas informes avant même de 
+            comprendre la source du problème.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/8eOMAjv.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Fehor,Kierm,Averos" data-type="Vegetaux">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/Kz6hOXF.png);"></div>
+      <div class="infos">
+        <h3>Cramoisève</h3>
+        <div class="flex">
+          <span>Région <div>Partout</div></span>
+          <span>Nature <div>Végétal</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> Peu importe l’environnement, la cramoisève ne passe jamais inaperçue. Toujours perchée sur une carcasse en 
+            décomposition, elle dresse son tronc épais, noir et craquelé, comme un vestige carbonisé. À son sommet, de lourds fruits rouge 
+            orangé, luisants et juteux, semblent palpiter d’un appétit inverse. Leur éclat sanglant attire immanquablement les regards et les 
+            bêtes. L’air autour d’elle est saturé d’une odeur puissante de viande fraîche, appétissante. Les carnivores des environs, le museau 
+            frémissant, s’approchent, souvent jusqu’à goûter ces fruits suintants… et ainsi, l’infection commence. Contrairement aux plantes 
+            ordinaires, la cramoisève ne s’ancre pas au sol : elle ne tire rien de la terre. Ses racines, courtes et voraces, s’enfoncent 
+            directement dans le cadavre qu’elle parasite. Elle se nourrit exclusivement des chairs et fluides du défunt, dont elle accélère 
+            la décomposition pour mieux l’absorber. Fleur éphémère, elle atteint sa maturité en quelques semaines à peine. Dès que ses fruits 
+            sont formés et que son parfum atteint son pic, la carcasse est déjà vidée. Ayant consumé toute sa source de vie, la cramoisève 
+            meurt en l’espace de dix jours après l’éclosion, laissant derrière elle une terre stérile... Mais souvent, plusieurs bêtes infectées.<br/><br/>
+            
+            <b>Effets :</b> Les effets de la cramoisève se manifestent quelques heures seulement après l’ingestion de ses fruits. Ils sont 
+            gorgés d'une sève au goût délicieusement fumé, insidieuse, elle se répand dans l’organisme de l’hôte. Avant de manipuler 
+            l'esprit de sa victime, la sève en manipule l'organisme. Utilisant ses ressources internes, le corps de l'animal se modifie 
+            de l'intérieur, des racines y poussent, partant du cerveau. La plante déploie alors ses premières racines, y enfonce ses 
+            fibres noires et affamées, y sème sa volonté. Une écorce sombre, dure comme la pierre, commence alors à apparaître, recouvrant 
+            peu à peu la peau des zones conquises : d’abord la tête, puis le cou, la poitrine, les membres. En parasitant le cerveau en 
+            premier, la plante prend le contrôle du comportement. L’instinct de l’hôte est déformé, réécrit. Il devient violent, féroce, 
+            obsédé par le sang. Son propre sang est saturé de cette sève, si la cible refuse de se laisser faire et riposte en mordant, 
+            elle sera contaminée à son tour. Lorsque les racines atteignent les organes vitaux, elles les absorbent, les exploitent, 
+            parfois les remplacent. Seuls les muscles sont épargnés, mieux encore : la cramoisève les renforce. Elle enserre les fibres, 
+            les soutient, les densifie, offrant à la créature une force décuplée. Mais ce pouvoir a un prix. L’hôte meurt à petit feu, 
+            ses tissus vidés, son énergie siphonnée. Son espérance de vie chute brutalement. Et pourtant, pendant ce court laps de temps, 
+            il devient autre chose : une bête plus puissante, plus résistante, plus meurtrière qu’il ne l’a jamais été.<br />
+            Aucun carnivore n’est à l’abri.<br />Pas même les hommes.<br/><br/>
+            
+            <b>Usages :</b> Du fait de sa dangerosité et de son mode de reproduction unique, la cramoisève est une plante particulièrement 
+            difficile à cultiver. Son cycle de vie très court, et sa dépendance à un cadavre hôte, rendent ses apparitions dans la nature aussi 
+            rares que redoutées. Pourtant, malgré sa rareté, certains convoitent ses effets : les fruits, s’ils sont cueillis avant maturité, 
+            peuvent être mis à macérer pour produire un alcool noir, dense et visqueux. La cueillette prématurée, combinée à la fermentation, 
+            affaiblit la sève et neutralise ses effets mentaux les plus dangereux. Les racines parasitaires ne s’étendent plus dans l’organisme. 
+            À la place, de fines racines, presque microscopiques, s’ancrent temporairement dans les fibres musculaires, augmentant grandement la 
+            force physique du buveur. Cette augmentation surhumaine temporaire intéresse de nombreux individus dans tout le continent, allant 
+            de l'aventurier en difficulté au malfrat braquant une banque. Selon la qualité du fruit et la durée de la macération, ce breuvage 
+            peut également exacerber l’agressivité. Des cas de meurtres accidentels suite à des excès de rage ont déjà été observés en cas 
+            de mauvaise préparation de l'alcool noir. Il est aussi fortement déconseillé d’en abuser : les racines, même affaiblies, causent 
+            des micro-lésions internes. Les utilisateurs réguliers souffrent de douleurs musculaires chroniques, de spasmes... et parfois, 
+            d’une dépendance difficile à briser.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/736x/31/1e/ec/311eec951f9bbd98a17dc1353a5250d6.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Kierm" data-type="Vegetaux">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/tNJ3jMf.png);"></div>
+      <div class="infos">
+        <h3>Croquelion</h3>
+        <div class="flex">
+          <span>Région <div>Jungle de Kierm</div></span>
+          <span>Nature <div>Végétal</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> Surgissant de l'humus moite de la jungle de Kierm, la croquelion est une plante carnivore dont l'apparence 
+            trompeuse évoque celle d'un prédateur reptilien dressé. Loin d'être un géant, elle atteint généralement une taille d'un mètre à 
+            un mètre vingt, arrivant à hauteur de buste pour un Homme adulte. Sa structure n'est pas faite d'un tronc plein, mais d'un 
+            enchevêtrement complexe de lianes flexibles et puissantes qui prennent racine profondément dans le sol. En s'élevant, ces 
+            fibres s'entrelacent pour former une colonne vertébrale végétale capable de mouvements d'une grande amplitude, se rejoignant 
+            au sommet pour simuler une gueule béante parée de protubérances semblables à des crocs. De part et d'autres de cet axe central, 
+            des appendices peuvent se déployer, terminés par des excroissances mimant d'autres gueules miniatures. Sa croissance est lente, 
+            et la plante peut vivre de quarante à soixante ans.<br/>
+            La croquelion se nourrit principalement de petits rongeurs et de gibier de taille modeste. Lorsqu'une proie est saisie, le tube central 
+            formé par les lianes achemine la chair vers le système racinaire où elle est dissoute par des sucs gastriques hautement corrosifs. Bien 
+            qu'incapable de se déplacer, et donc peu dangereuse pour un voyageur averti, la plante reste une menace pour les imprudents, car ses 
+            réflexes de morsure sont fulgurants et ont déjà coûté des membres aux explorateurs trop curieux.<br/><br/>
+            
+            <b>Effets :</b> La particularité de la croquelion réside dans ses lianes. Des analyses botaniques ont révélé que ses fibres 
+            s'apparentent à un muscle végétal d'une robustesse et d'une élasticité inattendues. Plus fascinant encore est sa réaction aux 
+            stimuli : au contact d'une décharge électrique, les fibres se contractent violemment. En utilisant des cristaux d'arkonium 
+            pour générer ces micro-chocs, les chercheurs ont découvert que la liane peut générer une force de tension conséquente et 
+            instantanée, corrélée à son épaisseur. Toutefois, une fois séparée de ses racines et sans entretien, les lianes deviennent 
+            cassantes au bout de deux à trois ans.<br/><br/>
+            
+            <b>Usages :</b> La récolte de la croquelion est un exercice périlleux. Tenter de la trancher d'un coup net est souvent vain, 
+            puisque la liane absorbe le choc. Ce n'est qu'une fois la base racinaire découpée que la plante se retrouve démunie et, peu 
+            à peu, incapable de se défendre, avant de mourir. Une fois la plante coupée et ses lianes démêlées, on obtient des cordages 
+            d'une extrême solidité, davantage lorsqu'elles sont tressées selon les techniques ancestrales de Zal'haïm. Elles se retrouvent 
+            ainsi dans le nouveau moyen de transport révélés en 5026, les Jonques rafalées, permettant à ces édifices volants d'être 
+            désormais agrémentés d'ailes en-dehors de la Couronne des Alizés pour rallier plus vite les cités des différentes nations. 
+            Des onguents à base d'huile et de nutriments sont régulièrement appliqués sur les lianes pour permettre aux cordages de 
+            rester souples.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/xgZtIyZ.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Averos" data-type="Vegetaux">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/5MbeQ5S.png);"></div>
+      <div class="infos">
+        <h3>Flériole</h3>
+        <div class="flex">
+          <span>Région <div>Averos</div></span>
+          <span>Nature <div>Végétal</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> Les plants de fériole s’épanouissent dans les contrées rêches et glaciales d’Averos. Capables d’atteindre 1 mètre 50 de hauteur, 
+            les fines veinules de la tige sont protégées sous un épais épiderme dentelé d’épines à la manière de ronces communes. La structure organique des 
+            férioles est de ce fait rigide dans le but de survivre aux températures extrêmes de même qu’aux intempéries qui sévissent sur le continent averan : 
+            les épines de plusieurs centimètres percent et rognent la glace au fur et à mesure de la croissance du tronc, et ses amples feuilles presque cuirassées 
+            supportent le poids de la neige sans se briser. Spécimens rarissimes pouvant vivre jusqu’à cinq ans, les férioles poussent généralement à l’abri d’un 
+            obstacle susceptible d’obstruer les vents gelés de leur environnement, tel qu’un arbre, un rocher, une colline, l’entrée d’une grotte... etc. Les 
+            plants ont la particularité de pousser pêle-mêle, entrelacés les uns aux autres dans une sorte de buisson inextricable qu’on a longtemps cru être 
+            une seule et même plante : les graines contenues dans le bourgeon central tombent en réalité sur le sol à la faveur de l’été et poussent derechef 
+            dans un singulier cycle continu. Les pétales d’un rouge saumâtre sont fort identifiables sur la blancheur crue des neiges éternelles, portant une 
+            couronne de piques pour tout avertissement. Car si le bourgeon de la fériole et les graines qu’il contient sont d’un goût sucré absolument délicieux 
+            en plus d’être extrêmement nutritifs, ce même bourgeon est tout à fait capable de projeter alentour un gaz redoutable nommé la mangerêve...<br/><br/>
+            
+            <b>Effets :</b> La fériole est un délice dans un désert aride de ressources. L’espèce aurait probablement disparu de longue date au profit des animaux 
+            affamés qui parcourent la toundra, si elle n’était pas parvenue à développer un ingénieux moyen de défense. Lorsque effleurée ou sensiblement trop secouée, 
+            la plante libère par son bourgeon un nuage de <a href="https://orodia.forumactif.com/h2-guidebook#ongafflictions" target="_blank">mangerêve</a> sur une dizaine de mètres alentour. Ses épines peuvent également 
+            inoculer cette affliction si le gaz n’est pas parvenu à repousser l’affamé. Ce produit psychotrope plonge ses victimes dans un marasme de terreurs et d’instincts 
+            grégaires de défense, capable de leur faire oublier jusqu’au goût délicieux des férioles... Les animaux détournent alors museau et sabots en quête d’une 
+            pitance un peu moins dangereuse et mortelle, inconscients de faire l’objet d’une vaste manipulation. Ironiquement, les plants les plus vieux ne parviennent 
+            plus à façonner de mangerêve, et les herbivores qui absorbent leurs graines contribuent à répandre l’espèce un peu plus loin au cœur des montagnes enneigées.<br/><br/>
+            
+            <b>Usages :</b> Prélevée avec précaution, la fériole peut nourrir un groupe entier de voyageurs tant son fruit, ses pétales et ses graines sont caloriques 
+            et nutritifs. Depuis la découverte récente de la plante, certains éminents cuisiniers tâchent de servir ce met extrêmement rare aux familles les plus fortunées. 
+            La fériole souffre par ailleurs d’une exploitation criminelle pour sa mangerêve, détournée au moyen de sacrifices en un gaz d’envergure profondément nocif.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/yvPq1IH.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Fehor,Kierm,Averos" data-danger="Inoffensif" data-domptabilite="Monture">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/zbm41L5.png);"></div>
+      <div class="infos">
+        <h3>Frimvur</h3>
+        <div class="flex">
+          <span>Région <div>Partout</div></span>
+          <span>Dangerosité <div>Inoffensif</div></span>
+          <span>Domptable <div>Monture volante</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 24 ans<br/><br/>
+            
+            <b>Description physique :</b> Mammifère haut de 2 mètres 60 au garrot il faut avoir une bonne condition athlétique pour bondir en selle si l’animal n’a pas été dressé à s’accroupir. Les frimvur sont 
+            parfaitement équipés pour voler comme en témoignent les barbillons qui recoupent le museau de même que les fines antennes duveteuses qui ornent le crâne. Ces appendices sont de précieux organes 
+            sensoriels dédiés à la détection des courants aériens et des fluctuations de la pression atmosphérique, perceptions vitales en haute altitude. Si son corps parait fort imposant au demeurant et 
+            doté de larges poches de graisses, il doit en réalité son apparence charnue à l’épaisseur du pelage qui recouvre son thorax et ses pattes. Fortement molletonné, chaud et soyeux, ce poil augmente 
+            le silhouette du frimvur de plusieurs centimètres , prolongé de plumes sur la queue et les ailes afin de saisir le vent. Une surface écailleuse protège d’ailleurs l’envers de la queue ainsi que 
+            le ventre et les coussinets, à titre de rempart supplémentaire aux éventuelles attaques et heurts rugueux susceptibles de survenir à l’atterrissage. La longueur de sa queue n’est guère anodine, 
+            car elle opère à la manière d’un balancier et lui offre la possibilité de maintenir son équilibre en milieu escarpé. Il peut qui plus est l’enrouler autour de lui-même durant les périodes de froid 
+            intense dans le but de préserver davantage sa chaleur lors de son sommeil. Ses pattes sont sans doute parmi les plus larges dans le règne animal en proportion de son envergure, elles lui servent 
+            grâce à cela à agripper des pans de falaises complexes en répartissant son poids et à maintenir sa stabilité en demi vol sur des surfaces instables.<br/><br/>
+            
+            <b>Comportement :</b> Les frimvur sont purement herbivores. Ils se nourrissent de graines, de fruits et de certaines plantes dénichées sous le frimas de leur milieu naturel d’origine, les contrées 
+            froides. Ils utilisent les serres de leurs larges pattes pour percer les croûtes de neige glacées et surprendre les jeunes boutures en attente de l’été. Lorsqu’ils ne volent pas, ils se 
+            déplacent en s’appuyant sur les métacarpes de leurs ailes repliées pour mieux soutenir le poids avant de leur corps, en une singulière démarche serpentine. Ce qui ne les empêche nullement 
+            de pouvoir rapidement décoller en cas de besoin, voire d’ouvrir brièvement leurs ailes pour aider une prompt manœuvre terrestre... Si les frimvur sont originaires des grands froids, ils peuvent 
+            supporter sans trop de difficulté les contrées plus chaudes de Kierm à l’exception des terres extrêmes du désert où ils requerront toutes les attentions de leur cavalier pour parvenir à survivre 
+            aux températures. Ils deviendront du moins votre enfer personnel en milieu chaud par une mue gigantesque de leur pelage, détachable par poignées entières de poils des mois durant comme s’il 
+            s’agissait de réserves infinies. Les propriétaires ont également la possibilité de couper ou de raser directement le pelage de leur monture afin de les aider à supporter convenablement les 
+            hausses de chaleur, ce qui se fait notamment régulièrement chez les éleveurs. Attention, cette découpe de manteau ne doit en aucun cas être opérée sur les plumes de l’animal, ce qui nécessite une 
+            certaine dextérité agrémentée de la connaissance de son anatomie. Les frimvur sont enfin des créatures douces et profondément pacifiques, élevées pour leur calme et pour leur endurance manifeste, 
+            sociables sans être contraints de vivre avec leurs pairs.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/Zi3SKuj.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Fehor,Kierm,Averos" data-danger="Élevée" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/qI3CrmN.png);"></div>
+      <div class="infos">
+        <h3>Gangregueule</h3>
+        <div class="flex">
+          <span>Région <div>Partout</div></span>
+          <span>Dangerosité <div>Élevée</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> Un à deux siècles<br/><br/>
+            
+            <b>Description physique :</b> Le Gangregueule est une masse d’écailles et de crocs pouvant 
+            atteindre - pour les plus gros spécimens - les neuf mètres de long et les six tonnes. Comme la plupart des reptiles, il possède des membres transversaux 
+            ainsi qu’une longue queue - dans laquelle il stocke les graisses superflues - hérissée d’impressionnantes écailles tranchantes. Aussi large qu’une caravane, 
+            la bête marque les esprits par la taille de sa gueule et de ses mâchoires garnies d’une centaine de crocs. Sur la terre ferme, sa morsure n’est pourtant pas 
+            la plus à craindre puisque deux glandes à venin reliées à des fentes sous sa langue lui permettent de cracher un acide caustique capable de faire fondre la 
+            chair non protégée en quelques minutes, en plus de dégager une odeur parfaitement infecte. A l’intérieur desdites glandes, une perle, cristalline et sombre, 
+            se forme inexplicablement et systématiquement chez les adultes. C’est un bijou solide et relativement onéreux qui n’a cependant jamais su convaincre les 
+            braconniers et chasseurs de s’acharner sur l’espèce jusqu’à maintenant.<br/><br/>
+            
+            <b>Comportement :</b> Très difficilement apprivoisable, peut reconnaître un visage. L’espèce est sans grande surprise exclusivement carnassière et terriblement 
+            territoriale. Si on la trouve principalement dans l’océan près des côtes, il arrive que certains de ses représentants s’aventurent sur les terres pour s’établir 
+            dans des marais ou des lacs d’eau douce, à laquelle ils s'accoutument volontiers. Créature fainéante, le Gangregueule passe le plus clair de son temps à flâner 
+            sur le sable ou dans la boue, au soleil, et ne s’enfonce dans l’eau que pour chasser ce qui nage ou marche plus lentement qu’eux. Son appétit et son agressivité 
+            prédestine la race à la solitude. Ces bêtes ne se réunissent que pour se reproduire au début de l’été et, même durant cette période, le cannibalisme n’est pas 
+            rare si la différence de taille entre les deux partenaires est trop prononcée. La femelle gravide pond entre dix et trente œufs dans un terrier creusé aux abords 
+            de son territoire, qu’elle protégera jusqu’à la naissance du premier petit avant d’immédiatement s’en désintéresser. Dès l'éclosion, l'instinct du prédateur 
+            s'éveille et les petits s'entredévorent jusqu'à ce qu'un seul survivant subsiste et s'établisse dans le terrier jusqu'aux termes de son premier mois de vie - au 
+            cours duquel ses écailles durciront pour composer son armure naturelle - en subsistant grâce à la chair de ses frères et sœurs. Dans les dix années qui suivront, 
+            le jeune Gangregueule muera deux à trois fois par an en gagnant à chacune d'entre-elles une quinzaine de centimètres. Après cette période, la fréquence des mues 
+            ralentira.<br/>
+            L’humain est en grande généralité perçu comme une proie comme une autre par les Gangregueules. Si il suffit en général de ne pas approcher son point d’eau pour 
+            éviter les ennuis, une bête trop affamée n’hésitera pas à se propulser des flots le temps d’un court sprint pour se saisir des proies terrestres ou les asperger 
+            d’une acide qui se chargera non seulement de les immobiliser mais également de ramollir leur chair avant l’ingestion.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/IdaSHpN.png" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Fehor" data-danger="Faible" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/qpLlS32.png);"></div>
+      <div class="infos">
+        <h3>Gouac</h3>
+        <div class="flex">
+          <span>Région <div>Fehor</div></span>
+          <span>Dangerosité <div>Faible</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 10 ans<br/><br/>
+            
+            <b>Description physique :</b> Plus imposant que ses congénères gallinacés, le gouac fait approximativement 1 mètre 20 pour les plus grands spécimens. Poulet sauvage doté d’une évidente pointe 
+            de bestialité, il se déplace sur ses pattes arrières à la musculature développées et présente des pattes avant atrophiées, vestige d’un ancien moyen de locomotion quadrupède. Son plumage est 
+            pour le moins magnifique, les plumes noires de son dos étant striées de zébrures rousses, ponctuées d’un ventre d’une couleur crémeuse. Au contraire des mâles, les femelles ne possèdent pas de 
+            barbillons et exhibent une crête moins dense, ainsi qu’une silhouette affinée. Les gouac ne possèdent pas de paires d’ailes fonctionnelles : des membres miniatures peuvent déployer une parure 
+            de plumes sur leur dos dans le but d’impressionner un éventuel adversaire ou de charmer un(e) partenaire. Leur principal atout réside dans les griffes impressionnantes de leurs pattes arrières, 
+            tout à fait aptes à infliger des blessures profondes et à déchiqueter les chairs. Par extension, les gouac se sont faits spécialistes d’attaques sautées et de courses en zigzag clairsemées de 
+            bonds hasardeux. Si leur bec est dépourvu de dents et plutôt inoffensif, ils arborent en revanche une longue queue écailleuse suffisamment souple et mobile pour fouetter les imprudents.<br/><br/>
+            
+            <b>Comportement :</b> Les gouac sont omnivores par essence, bien que plus intéressés par les graines et les fruits que par toute matière animale, à l’exception des insectes et vers dont ils raffolent. 
+            Ils vivent majoritairement dans les forêts et les champs de Fehor, mais peuvent même se trouver en montagne par la force des choses. Il faut dire que les gouac sont réputés pour des traits de caractère 
+            saisissants... Une stupidité à toute épreuve agrémentée d’un tempérament particulièrement belliqueux, à l’opposé de tout instinct de survie décent. Heureusement pour la préservation de leur lignée, 
+            les gouac se reproduisent beaucoup et pondent un nombre considérable d’œufs, prouesse de la nature visant à contrer leur tendance manifeste au suicide. Incapables de comprendre qu’ils sont surclassés 
+            par l’écrasante majorité de la faune locale, les gouac sont extrêmement territoriaux et cherchent en permanence le conflit même contre un obstacle non vivant - gare aux troncs d’arbre qui auraient 
+            le malheur de pousser dans la mauvaise direction ou d’émettre un seul craquèlement. Ils n’ont, ainsi, pas conscience de grand-chose à l’exception de leur colère manifeste contre le reste du monde. 
+            « Un gouac se perdrait dans un couloir » dit à juste titre un adage fehrois. Étonnement, cette espèce apprécie l’eau et se montre fort coquette, appréciant peu les salissures dans son précieux plumage. 
+            Les gouac se baignent régulièrement dans les lacs et ruisseaux  et ne véhiculent que très peu de maladies. Leur viande est par ailleurs délicieuse pour tout amateur de gibier, malgré un goût extrêmement 
+            prononcé très proche de la viande de sanglier. Hélas, leurs nombreux prédateurs ont également connaissance de ce fait !<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/5VvBpsY.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Kierm,Averos" data-danger="Faible" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/J4ZYqZj.jpeg);"></div>
+      <div class="infos">
+        <h3>Gravalin</h3>
+        <div class="flex">
+          <span>Région <div>Kierm, Averos</div></span>
+          <span>Dangerosité <div>Faible</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 10 ans<br/><br/>
+            
+            <b>Description physique :</b> Selon les biologistes, le gravalin est un cousin éloigné du roulgard, plus petit et bien plus communautaire. Par sa forme et 
+            son apparence, il rappelle le pangolin, tout en étant plus rond et bien mieux défendu. Malgré sa petite taille, moins de 30 cm au 
+            garrot et 40 cm de long, ses écailles sont impressionnantes. La plupart des armes en acier ou des attaques magiques les plus faibles peinent à percer sa carapace. Ses pattes se terminent par des griffes, qui, si assez 
+            peu dangereuses, ne sont pas à sous-estimer malgré la bouille relativement inoffensive de l’animal. Le gravalin est également parfaitement capable de se rouler en boule et de se rétracter 
+            dans sa carapace, protégeant ainsi son visage et ses pattes.<br/>
+            Ses écailles sont d’assez bons isolants thermiques, ce qui a permis à ces petites bêtes de survivre aussi bien dans les environnements gelés des montagnes que dans les déserts brûlants. 
+            Si ces écailles ne sont pas les plus adaptées pour résister à ces températures extrêmes, certains artisans en réalisent des armures. Même si elles sont loin d’égaler la résistance du fer, 
+            elles permettent de voyager avec un peu plus de quiétude dans les milieux hostiles, tout en garantissant tout de même une certaine protection, supérieure au simple cuir. Leur viande est 
+            également appréciée de beaucoup de fins gourmets.<br/><br/>
+            
+            <b>Comportement :</b> Pour s'abriter, les gravalins creusent des terriers à l'aide de leurs griffes dans les escarpements rocailleux des pics de la Morznava ou les dunes du désert de 
+            Shaharasar. Ces galeries leur servent de refuge contre les prédateurs et les intempéries, aussi bien pour les adultes que pour les couvées. En cas de menace, ils
+            bloquent simplement l'accès à leurs tunnels en s'y encastrant grâce à leur carapace.<br/>
+            Une colonie regroupe généralement une trentaine de spécimens, parfois jusqu'à cinquante, qui partagent un même réseau souterrain. C'est là que les femelles
+            pondent à la finde l'hiver. Leur régime alimentaire s'adapte à leur environnement et ils se nourrissent principalement d'insectes dans 
+            les étendues sableuses et de mouses ou de plantes en altitude. Bien qu'ils vivent en groupe, aucun ordre social n'y est établi. Il est d'ailleurs très
+            fréquent de les observer se chamailler pour de la nourriture.<br/>
+            Particulièrement peureux, ils cèdent souvent à la panique sans raison apparente. La meute émet alors de grands cris stridents, avant de dévaler les pentes, roulés en boule,
+            formant une véritable avalanche d'écailles. Si l'impact avec un gravalin lancé à pleine vitesse est parfois mortel, le véritable danger réside surtout dans les 
+            éboulements ou les coulées de sable et/ou de boue que le déplacement de ces créatures entraînent avec eux dans leur fuite effrénée. C’est pour cela que les guides évitent en général les 
+            zones d’habitation de ces créatures, ou bien recommandent à leurs voyageurs de rester particulièrement discrets s'il faut les traverser.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/J4ZYqZj.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Averos" data-danger="Élevée" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/3bQjfRD.png);"></div>
+      <div class="infos">
+        <h3>Hoggryg</h3>
+        <div class="flex">
+          <span>Région <div>Averos</div></span>
+          <span>Dangerosité <div>Élevée</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 40 ans<br/><br/>
+            
+            <b>Description physique :</b> Les hoggryg appartiennent à la famille des hominidés. Du haut de leur 3 mètres d’envergure, ils en sont de spectaculaires représentants. Leur corpulence est aussi monumentale 
+            que lourde et le cuir qui recouvre leur peau est si épais qu’une lame ordinaire ne saurait l’érafler. Il va sans dire qu’il est quasiment impossible de bousculer un hoggryg ou de le faire chavirer tant 
+            son poids conséquent l’ancre au sol... Des poches de graisse réparties sur son corps l’aide à maintenir une température interne respectable. Il est aidé en cette tâche difficile par une fourrure dense, 
+            isolante et surtout hydrophobe, de sorte que l’humidité n’y pénètre guère. L’eau reste par conséquent bloquée sur la surface de son pelage et y forme régulièrement d’impressionnantes congères sur son dos 
+            et ses membres. Il n’est nullement gêné par la présence de cette carapace coupant au contraire les vents vitrifiant qui râpent les contrées hostiles d’Averos, à la manière d’une couverture protectrice. 
+            Sur l’ensemble de cette fourrure blanche, c’est sa face simiesque qui dénote le plus, d’un noir ébène presque dénué de relief : un visage plat qui hante et dérange, trop proche de l’être humain pour ne 
+            pas y voir une étincelle d’intelligence cruelle. Sa peau noire n’en est pas moins un excellent avantage pour absorber la chaleur du soleil lorsque celui-ci daigne percer les contrées glaciales de son 
+            environnement. Il arbore enfin deux paires de crocs protubérants et entrecroisés qui l’empêchent en permanence de clore entièrement la gueule. Ses babines sont néanmoins mobiles et peuvent se retrousser 
+            ou s’étendre en des mimiques incroyablement complexes. Vous aurez du moins l’honneur de saisir une partie de l’état émotionnel de votre agresseur avant un prompt décès.<br/><br/>
+            
+            <b>Comportement :</b> Les hoggryg sont strictement herbivores et fouillent la neige épaisse à la recherche de leur pitance. Ils apprécient en effet les zones météorologiques glaciales, craignant la chaleur 
+            contre laquelle leur organisme n’est pas suffisamment adapté. Ils évoluent de ce fait parmi les glaciers, toundra ou forêts boréales, ne rechignant nullement à arpenter les nombreuses grottes souterraines 
+            qui parsèment la région. L’espèce est nomade et présente une tendance à changer de territoire à chaque saison, à la recherche de nouvelles terres riches en nourriture. Les hoggryg sont par ailleurs des 
+            créatures sociables avec leurs semblables dans la mesure où ils vivent uniquement en groupes d’une trentaine d’individus. Ceux-ci sont dirigés par un mâle alpha, seul autorisé à se reproduire avec les 
+            femelles du clan, bien que d’autres mâles soient présents. Dans le cas où un plus jeune adversaire parviendrait à le défaire, l’ensemble de sa progéniture sera tuée par son successeur afin d’établir 
+            une nouvelle lignée dominante. Il est assez heureux que cet acte barbare contribue à limiter le nombre de spécimens présents dans la nature, car les hoggryg ont l’effroyable faculté de manipuler la terre... 
+            La plupart d’entre eux sont capables de soulever la roche pour mieux la projeter au visage de leurs adversaires, tout comme de faire trembler le sol de leurs pattes imposantes. Ces facultés sont très 
+            utiles au demeurant pour fouir la terre neigeuse à la recherche de végétaux appétissants. Les plus à craindre restent malgré tout les mâles alpha dont la puissance demeure inégalée : leurs appels aux 
+            forces telluriques invoquent le magma et ouvrent des failles parfaitement mortelles dans des contrées déjà hostiles au naturel. Pour autant, les nids qu’ils construisent grâce à la roche extraite du 
+            sol constituent des abris certes rustres, mais performants pour lutter contre les éléments. Les locaux et les voyageurs expérimentés connaissent la localisation des nids abandonnés par les hoggryg et 
+            se servent de ces refuges artificiels en guise d’étapes salvatrices dans leurs déplacements. A titre d’ultime conseil, il est primordial de ne pas présenter un aspect menaçant devant un hoggryg. Moins 
+            territoriaux qu’il ne semblerait au premier abord, ils ne tolèrent toutefois aucunement la menace et acceptent encore moins que d’autres créatures approchent de leurs femelles ainsi que de leurs 
+            progénitures.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/YV71g5c.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Fehor" data-type="Vegetaux">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/GO7DBVu.png);"></div>
+      <div class="infos">
+        <h3>Kairia</h3>
+        <div class="flex">
+          <span>Région <div>Fehor</div></span>
+          <span>nature <div>Végétal</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> Les kairia sont des petits arbustes dont les troncs peuvent atteindre environ 1 mètre 30 de hauteur dans de 
+            bonnes conditions. Leur silhouette très élancée est surmontée de larges feuilles proches de la fougère. Malgré leur aspect dentelé 
+            de trous, ces feuilles en parfaite santé grandissent de 5 à 50 cm selon la croissance de la plante. Les kairia vivent en effet une 
+            dizaine d’années et renouvèlent leur parure sans saison de prédilection. Leurs ressources sont néanmoins judicieusement réparties 
+            en fonction des subsistances disponibles, ainsi les feuilles seront plus rachitiques d’apparence et beaucoup moins nombreuses en 
+            hiver qu’en été. Le tronc noueux arbore une teinte bleu foncé tout à fait caractéristique, lorsque les feuilles sont plus 
+            claires : le bleu profond des voilures laisse place à des nuances violacées vers le cœur de l’appendice et les nervures en 
+            forme d’étoiles de mer à six branches tendent vers une intense clarté. Les kairia ont la caractéristique de ne pousser qu’à 
+            proximité d’eau strictement potable loin sous la ramure des arbres, tel que les berges d’étendues calmes ou d’eaux vives qui 
+            ponctionnent en quantité les forêts de Fehor. Ces plantes se révèlent en outre comestibles et incarnent de fait un fort symbole 
+            de chance pour les locaux. Nombre d’âmes égarées ont pu survivre grâce à la découverte inespérée d’un kairia dans les sous-bois, 
+            tout à la fois source de nourriture et preuve d’une hydratation saine ! Il n’est donc guère étonnant que l’espèce soit aussi 
+            rapidement devenue un symbole d’espoir et de survie. Quand elles sont arrachées ou vouées à la mort, les kairia perdent 
+            progressivement leurs couleurs jusqu’à adopter une pigmentation entièrement blanche dotée de nuances nacrées une fois les 
+            feuilles séchées.<br/><br/>
+            
+            <b>Effets :</b> L’écorce se détache du bout de l’ongle en lamelles caoutchouteuses afin d’atteindre la chair blanche de l’arbuste, 
+            unique partie comestible. Son goût, douceâtre et écœurant, pourrait se rapprocher de la noix de coco s’il n’était pas aussi ardu 
+            à apprécier. Son apport nutritif est malgré tout extrêmement élevé pour peu que la chair soit dégustée crue et tout juste prélevée 
+            sur un spécimen vivant. Ne vous avisez pas de la cuire ou de la laisser sécher, auquel cas rien d’autre ne vous attend qu’une 
+            charmante intoxication alimentaire. Il est en revanche possible de trancher le tronc pour l’emporter de sorte que l’écorce puisse 
+            continuer à protéger hermétiquement la chair. Celle-ci pourra alors être conservée durant encore une dizaine de jours.<br/><br/>
+            
+            <b>Usages :</b> Les Fehrois ont pour coutume de se doter de colifichets confectionnés en feuilles séchées de kairia supposés 
+            garantir une chance éhontée à leurs détenteurs. Les nervures en forme d’étoiles sont d’ailleurs souvent uniquement prélevées, 
+            débarrassées de leurs toiles membraneuses. Bien sûr, les plants sont également utilisés régulièrement par les voyageurs. Les 
+            kairia ne sont cependant ni suffisamment répandus ni assez succulents pour être dégustés davantage que nécessaire. Hors 
+            situations pressantes, de véritables rations seront toujours privilégiées.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/p6WfOgy.png" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Kierm" data-type="Minerais">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/mTI5d4b.png);"></div>
+      <div class="infos">
+        <h3>Lumérite</h3>
+        <div class="flex">
+          <span>Région <div>Désert de Kierm</div></span>
+          <span>Nature <div>Minerai</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> La lumérite est un minerai trouvé dans les profondeurs du désert de Kierm. Il est plutôt courant mais les profondeurs à 
+            laquelle se trouvent les veines de ce minerai rendent son extraction ardue. Cristal de couleur jaune en général présent dans une gangue de 
+            pierre, son aspect se rapproche de celui de verre opaque et trouble, et il en va de même pour sa solidité. Il en existe néanmoins des variantes 
+            d’autres couleurs, bien plus rares, et bien plus chères.<br/><br/>
+            
+            <b>Effets :</b> Sa principale caractéristique est de pouvoir emmagasiner la lumière du soleil, puis une fois celle-ci disparue, de la restituer 
+            pendant quelques heures de façon douce et ténue, sa luminosité s’atténuant de la puissance d’une torche jusqu’à celle d’une bougie pendant la 
+            durée avant de s’éteindre. Si la lumérite restitue en général une lumière jaunâtre, certains rares filons possèdent des variantes de couleurs différentes.<br/>
+            
+            La seule lumière que la lumérite est capable d’emmagasiner et de restituer est celle du soleil, celle provenant de torches, de la magie ou même 
+            d'une autre lumérite est inefficace. De même, seule une exposition directe aux rayons du soleil pendant toute une journée permet à la pierre de 
+            luire quelques heures ensuite. Un ciel couvert et cela n’aura alors aucun effet.<br/>
+            
+            Si le cristal est brisé alors qu’il est en train de restituer de la lumière, il peut parfois provoquer un flash assez puissant. Cet effet est 
+            néanmoins profondément aléatoire.<br/><br/>
+            
+            <b>Usages :</b> Le cristal de lumérite est souvent utilisé en joaillerie ou dans certains jardins luxueux de nobles comme éclairage nocturne en 
+            début de soirée. Certaines petites villes ou oasis du désert de Kierm proches des mines locales utilisent également des cristaux de mauvaise qualité, 
+            afin de continuer d’éclairer les rues quelques heures à la tombée de la nuit. Certains aventuriers se servent également de quelques cristaux pour 
+            leurs campements, et comme dernier recours en espérant produire un flash en brisant le cristal afin de parfois perturber certaines bêtes.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/1200x/e0/20/b0/e020b0136cc6e0c289e0876c8aa74fff.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Kierm,Fehor" data-danger="Moyen" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/hHDgYnz.png);"></div>
+      <div class="infos">
+        <h3>Lunavyr</h3>
+        <div class="flex">
+          <span>Région <div>Kierm, Fehor</div></span>
+          <span>Dangerosité <div>Moyen</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 40 ans<br/><br/>
+            
+            <b>Description physique :</b> Le lunavyr est une créature dont l’apparence s’approche d’un loup ou d’une panthère. D’une hauteur d’un mètre trente au garrot et long 
+            de presque trois mètres, son corps est taillé comme celui d’un prédateur. Ses pattes sont larges, garnies de griffes rétractables et de larges coussinets lui permettant 
+            de se déplacer quasi silencieusement dans les sous-bois qu’il habite.<br/>
+            Son pelage est d’un blanc tirant légèrement vers le gris clair, et est parcouru et constellé d’un arrangement de cristaux lumineux réfractant la lumière. Ces excroissances 
+            ne sont pas réellement minérales, même si elles ressemblent à s’y méprendre à des cristaux, mais sont bien des constructions biologiques vivantes capables de s’adapter 
+            et de se régénérer si abîmées - malgré leur solidité comparable à la pierre. Ces excroissances sont localisées sur quelques parties précises du corps auxquelles elles 
+            apportent une petite once de protection supplémentaire. Chaque lunavyr possède en général un arrangement et un nombre de cristaux qui lui est propre, mais, lorsqu’il 
+            rencontre son ou sa partenaire, les cristaux s’adaptent pour se ressembler exactement l’un et l’autre au bout de quelques semaines ce qui rend alors leur apparence 
+            identique.<br/>
+            Leur crâne est serti de deux grands bois effilés dont le lunavyr se sert en général dans ses chasses comme d’une arme supplémentaire, encore plus dangereux que ses griffes 
+            compte tenu de leur longueur. Leur museau légèrement allongé possède également des dents redoutables, parfaitement adaptées à leur régime de vie carnivore. Son odorat est 
+            également performant, similaire à celui de grands félins, même si sa vision est, elle, principalement diurne et assez peu adaptée à des situations de très faible luminosité. 
+            Sous ses bois se situent deux oreilles pointues, elles aussi plutôt performantes.<br/><br/>
+            
+            <b>Comportement :</b> Le lunavyr est une créature vivant dans des sous-bois peu denses. L’une de ses particularités est qu’il chasse principalement en couple à l’âge adulte 
+            une fois qu’il a trouvé son ou sa partenaire. Monogame, un lunavyr utilisera toutes ses forces restantes pour se venger de la perte de son ou sa partenaire avant de finalement 
+            se laisser dépérir s’il est encore en vie ensuite. Territoriaux, ils sont principalement agressifs envers toute forme de vie lors de la saison des amours où ils chassent sans 
+            relâche des proies à longueur de journée. C’est ce que les biologistes ont appelé la Grande Chasse des lunavyrs.<br/>
+            Leur méthode de chasse est particulière, les lunavyr utilisant les rayons du soleil se reflétant dans les cristaux sur leur dos pour « conjurer » entre 4 et 8 images miroir 
+            d’eux-mêmes chacun, qu'ils peuvent mouvoir selon leur volonté propre. Ces images miroir sont des illusions uniquement constituées de lumière et ne peuvent pas infliger de dégâts, 
+            mais les lunavyr s'en servent pour réaliser des feintes et passent souvent dans leurs images miroir pour brouiller la piste de laquelle est le lunavyr réel. Les lunavyr attaquent 
+            ainsi avec intelligence et stratégie pour se mettre le moins en danger possible tout en épuisant leur proie au fur et à mesure, lui faisant perdre le plus de sang possible avant 
+            de l’achever via morsures, griffures ou avec leurs bois. Aucun dimorphisme sexuel n’existe entre le mâle et la femelle, les deux se ressemblant énormément, ce qui peut vite donner 
+            l’impression d’être entouré d’une quinzaine de créatures identiques si elles vous prennent pour cible en couple. Certains explorateurs racontent que les nuits avec une lune 
+            presque pleine, ces créatures partent parfois en chasse et sont également pleinement capables d’invoquer leurs images miroir, qui semblent utiliser la lumière naturelle filtrant 
+            dans les sous-bois pour alimenter leurs illusions.<br/>
+            Une fois la femelle lunavyr ayant accumulé assez d’énergie lors de ses chasses, elle met bas puis allaite sa portée allant de 3 à 5 vyrelins, qui grandissent en une année, le 
+            mâle chassant des proies moins dangereuses pendant ce temps pour survivre et offrir le reste à sa famille. Les parents s’occupent ensuite d’éduquer leurs petits à l’art de la 
+            chasse, principalement en se concentrant sur des proies moins dangereuses à nouveau. Une fois les petits approchant de l’âge adulte, ils se dispersent dans de longues transhumances 
+            pouvant parfois leur faire traverser tout un continent. Ils se contentent à ce moment en général de petites proies, mais, si affamés, n’hésiteront pas à s’en prendre à des humanoïdes 
+            ou des bêtes plus grandes. Ils voyageront alors jusqu’à trouver un partenaire compatible, et former un nouveau couple. Les parents pendant ce temps prendront chacun une petite année 
+            de chasse pour se remettre en forme, avant de recommencer une Grande Chasse lorsqu’ils seront prêts à faire de nouveaux petits.<br/>
+            Travaillés par certains artisans, les cristaux de lunavyr peuvent offrir des spectacles de lumière multicolore fascinants à la lueur des torches. Le cristal brut ne vaut pas énormément 
+            de rods, mais le travail et le temps passé sur leur raffinage par un artisan compétent est ce qui leur donne leur rareté et leur prix très élevé une fois complétés.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/xvptyMI.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Averos" data-type="Minerais">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/jZd7Iy0.png);"></div>
+      <div class="infos">
+        <h3>Machalite</h3>
+        <div class="flex">
+          <span>Région <div>Averos, mines de la Fosse</div></span>
+          <span>Nature <div>Minerai métallique</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> D'une couleur grise a priori banale, les gisements de Machalite se distinguent par leurs faces très lisses. 
+            Une fois transformé en lingots, ceux-ci sont plus légers que les lingots de fer mais aussi moins résistants.<br/><br/>
+            
+            <b>Effets :</b> La propriété principale pour laquelle la Machalite est utilisée concerne son coefficient de friction. Il est 
+            quasiment nul, ce qui signifie que la Machalite n'a presque aucun frottement avec son environnement ce qui la rend extrêmement 
+            glissante.<br/><br/>
+            
+            <b>Usages :</b> Les usages de la machalite sont assez niches. Afin d'exploiter au mieux sa propriété, elle est souvent utilisée 
+            en plaquage sur d'autres métaux. Vous ne verrez quasiment jamais quelque chose forgé purement en machalite (trop fragile et 
+            difficile à obtenir en grandes quantités).<br/><br/>
+            
+            Comme sa propriété le suggère, elle peut remplacer les graisses et autres suies utilisés pour les parties mouvantes des constructions. 
+            On en observe souvent plaqués sur les roulements des roues de calèche, les engrenages de moulins ou encore sous forme de patins posés 
+            sous de lourds équipements afin de faciliter leur déplacements en les poussants. Bien que plus cher que la graisse, l'utilité principale 
+            tient dans une meilleure durabilité et une meilleure résistance aux changements de températures. Beaucoup des moulins à Averos ont leurs 
+            engrenages plaqués en Machalite, ce qui leur permet de fonctionner pendant les grands froids, là où la graisse perdrait ses propriétés.<br/><br/>
+            
+            On peut aussi noter une nouvelle pratique Fehroise de plaquage d'armures en machalite: en sacrifiant une partie de la résistance aux chocs, 
+            ces armures acquièrent une excellent capacité de déviation des projectiles et autres coups tranchants et perforants.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/736x/89/e2/3c/89e23cb23e6141b68d77a43830cb8b86.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Fehor" data-danger="Élevée" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/kPdk6oW.png);"></div>
+      <div class="infos">
+        <h3>Miroï</h3>
+        <div class="flex">
+          <span>Région <div>Fehor</div></span>
+          <span>Dangerosité <div>Élevée</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 45 ans<br/><br/>
+            
+            <b>Description physique :</b> Le miroï semble tout droit sorti d’un songe fiévreux. Haut de 2 mètres 20 au garrot, il hante les forêts recluses de Fehor. Son échine est agrémentée de deux paires d’ailes 
+            lui octroyant une mobilité accrue dans les airs de même que la faculté de réaliser du vol stationnaire. Elles se prolongent de plumes soyeuses, bordées de fines barbules dont la disposition en peigne rend 
+            son vol parfaitement silencieux. Ce n’est toutefois pas là que réside l’étrangeté du miroï, car celui-ci est recouvert de longues corolles blanches et bleutées… Vivantes. Entremêlé à ses plumes, réside un 
+            champignon en relation symbiotique avec son hôte, enraciné à la chair même du miroï : en échange des nutriments nécessaires à sa survie, le symbiote procure à son porteur une discrétion absolue. Ces fanions 
+            ont la propriété d’absorber les sons, jusqu’au froissement même des feuilles sur lesquelles se déplacent le miroï, pratiquement indétectable aux sens de n’importe quelle créature. Son crâne, garni de deux 
+            cornes noires, est rattaché à un cou flexible capable de pivoter à 270 degrés. Ce trait physique est plutôt vital pour le miroï qui ne peut regarder que devant lui du fait de ses grands yeux frontaux. 
+            Ces derniers lui procurent une incroyable acuité visuelle, diurne comme nocturne, sous la forme d’une vision binoculaire visant à mieux apprécier les distances, les reliefs et les mouvements imperceptibles 
+            de ses proies. Cette excellente vue s’accompagne d’une ouïe tout aussi performante. Situées asymétriquement sur son crâne, ses oreilles captent les variations des ondes sonores et localisent aisément 
+            par ce biais la position exacte de ses victimes. S’il va sans dire que ses griffes apparentes sont résolument mortelles et que la détente de ses quatre pattes peut être puissante, vous aurez en réalité 
+            davantage à craindre de sa gueule. Masquée dans les replis de son cou sous l’angle de son visage plat, ses babines peuvent s’ouvrir sur une large exubérance de crocs.<br/><br/>
+            
+            <b>Comportement :</b> Les miroï sont rarissimes. On les dit carnivores, carnassiers et de manière générale, opportunistes. Ils nidifient dans les hauteurs, qu’il s’agisse de la cime d’un arbre ou d’une 
+            falaise montagneuse, et privilégient les forêts denses en tant que terrains de chasse. Les miroï possèdent deux aptitudes mortelles à leur arsenal, ce qui les rend extrêmement dangereux même pour des guerriers 
+            chevronnés : ils ont d’une part la faculté d’imiter la voix d’êtres chers pour attirer leurs proies sous le couvert des frondaisons, et ils peuvent d’autre part se rendre totalement invisibles, voire se 
+            muer magiquement aux ombres pour jaillir d’un emplacement à un autre. Tristement célèbres, ces créatures fredonneront pour vous l’appel déchirant de votre femme décédée ou la supplique de votre unique 
+            enfant, percevant toujours les faiblesses cachées de votre cœur. Bien souvent indétectables avant qu’il ne soit trop tard, les miroï fauchent ainsi leur dû et arrachent des grappes de têtes inconscientes 
+            du danger. On raconte qu’ils attirent les parents à l’écart des demeures pour dévorer les nourrissons et leur goût pour la viande juvénile n’est plus à confirmer. Tout aussi rares que leurs propriétaires, 
+            les plumes de miroï sont fort prisées et coûtent une véritable fortune. Elles sont utilisées avec parcimonie pour créer des flèches légendaires complètement silencieuses lorsque décochées. L’impact 
+            lui-même ne produira aucun bruit.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/KiW4HcL.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Kierm" data-type="Vegetaux">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/pREWxs9.png);"></div>
+      <div class="infos">
+        <h3>Mouguier</h3>
+        <div class="flex">
+          <span>Région <div>Kierm, désert profond</div></span>
+          <span>Nature <div>Végétal</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> Endémiques du désert de Kierm, les Mouguiers sont un élément important de ce fragile écosystème. Adaptés à la 
+            survie dans le désert, ils ne possèdent pas de feuilles au bout de leurs branches. Leur écorce est extrêmement épaisse afin de ne 
+            pas perdre l'humidité qu'ils emmagasinent. Au bout des branches se trouvent les "fruits" de l'arbre. Des globes bleu ciel, aussi 
+            gros que leur poids le permet. Ils sont remplis d'eau puisée en profondeur, sucrée par la sève de l'arbre. Une fine paroi 
+            translucide maintient le tout en état. Lorsqu'ils sont trop lourds, ils tombent et viennent s'éclater au pied de l'arbre, 
+            créant des flaques puis au fil du temps de véritables petits oasis.<br/><br/>
+            
+            <b>Effets :</b> Leur eau, ils vont la chercher très profondément dans le sol, dans les nappes phréatiques. Elle remonte ensuite 
+            le long de ces racines jusqu'au plus hautes branches, abreuvant l'arbre pendant son passage. Pendant sa remontée, l'arbre y 
+            purge une partie de son épaisse sève sucrée qui s'y mélange. Arrivée au bout de ses branches, elle est poussée à l'extérieur 
+            petit à petit entourée de sève qui sèche au fur et à mesure. Ces perles de moug sont un élément central des petits écosystèmes 
+            qui se forment autour des mouguiers. Lorsqu'elles n'arrivent pas à se regrouper en assez gros lacs, les flaques d'eau sucrée 
+            s'évaporent et laissent derrière elles des petits cristaux de sucre.<br/><br/>
+            
+            <b>Usages :</b> Les premiers usagers de ces arbres sont la faune et la flore du désert. Petits herbivores comme grands prédateurs, 
+            tous vivent plus ou moins loin de ces oasis sucrés. Il en est de même pour les plantes qui prospèrent à proximité. Viennent 
+            ensuite les nombreuses tribu kiermennes. Les cartographies des emplacement de ces arbres ont une certaine valeur. Un peu de 
+            savoir-faire et beaucoup de délicatesse rendent possible la cueillette des perles de moug. Tenues dans des filets, elles 
+            peuvent être transportées. Ces arbres sont une bénédiction, trouver un mouguier signifie trouver de la viande, des 
+            plantes médicinales, du sucre etc. tout ce dont une tribu a besoin.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/1200x/12/28/3d/12283d74d5141ba71da04c101bfff28e.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Averos,Kierm,Fehor" data-danger="Inoffensif" data-domptabilite="Monture">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/6CFES5h.jpeg);"></div>
+      <div class="infos">
+        <h3>Ondrake</h3>
+        <div class="flex">
+          <span>Région <div>Partout</div></span>
+          <span>Dangerosité <div>Inoffensif</div></span>
+          <span>Domptable <div>Monture amphibie</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 40 ans<br/><br/>
+            
+            <b>Description physique :</b> L’ondrake est un reptile longiline et court sur pattes, mesurant environ 1,20 m au garrot et presque 4 m de long, de l'extrémité de son 
+            long cou jusqu'au bout de son imposante queue. Bien adapté à la nage, il possède une peau lisse rappelant celle d'un crapaud, ainsi que des pattes palmées munies de griffes émoussées ; 
+            des appendices somme toute inoffensifs pour une bête de ce gabarit.<br/>
+            Au maximum de ses capacités, la créature peut atteindre des pointes de 40 km/h sur terre et de 30 km/h dans l'eau. Toutefois, il ne peut soutenir une telle allure aquatique
+            qu'une dizaine de minutes, après quoi une heure de repos complète lui est nécessaire. 
+            Plutôt endurants à un rythme de marche, ils sont parfaitement capables de porter sur leur dos un humanoïde sur de longues distances pendant une 
+            journée. Son rythme reste cependant inférieur à celui d’un cheval de selle, en grande partie à cause de ses courtes pattes. S’ils ne permettent pas de traverser une 
+            mer puisqu’ils ont besoin de retourner se reposer sur la terre ferme la nuit, ils sont relativement bons nageurs et cela même en mer agitée. Ils sont également 
+            capables de plonger sous les flots et de retenir leur respiration pendant une vingtaine de minutes tant qu’ils ne réalisent pas d’efforts excessifs. 
+            En tant que monture, sa stature basse et ses griffes non tranchantes lui confèrent une excellente assise, le rendant très difficile à désarçonner et globalement plus robuste
+            qu'un équidé.<br/><br/>
+            
+            <b>Comportement :</b> Herbivores et plutôt paisibles, les ondrakes vivent en hardes d'une dizaine à une vingtaine de spécimens. 
+            Ils vivent exclusivement dans les biomes côtiers d’Orodia ou aux abords des grands lacs et fleuves. Ces reptiles se servent de leur aisance aquatique pour plonger 
+            se repaître d’algues, même si quelques plantes terrestres complètent parfois leur régime. Si menacés, ils fuient la confrontation, se réfugiant 
+            sur la berge si le prédateur vient des flots, ou au contraire plongeant au large si le prédateur vient de la terre.<br/>
+            Un groupe est en général dirigé par une matriarche, la doyenne. Lors de la saison des pontes, au début du printemps, les femelles pondent dans des nids sur des 
+            plages. En cas de danger, plutôt que le combat, elles préfèrent protéger les œufs dans leur gueule le temps de s'enfuir. Elles les recrachent ensuite dans leur nid une 
+            fois la menace écartée.<br/>
+            Leur organisation sociale a permis à des humains de les domestiquer et de les utiliser comme montures. Particulièrement prisés dans les régions côtières ou marécageuses, 
+            ces reptiles permettent de traverser aisément les cours d’eau ou de patrouiller le long du littoral sans avoir à mobiliser un navire entier de la Marine. Assez capricieux, ils ont 
+            la fâcheuse habitude de vouloir lézarder au soleil ou de s'attarder dans les zones riches en nourriture. Ce tempérament têtu, couplé à une nature peureuse, en fait une monture
+            de guerre bien médiocre, et ce malgré leur stabilité et résistance indéniables.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/6CFES5h.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Kierm" data-danger="Élevée" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/FwGfCs4.png);"></div>
+      <div class="infos">
+        <h3>Perce-Moelle</h3>
+        <div class="flex">
+          <span>Région <div>Kierm</div></span>
+          <span>Dangerosité <div>Élevée</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> Environ 1 mois pour un individu donné mais tant que la colonie trouve des proies, elle est éternelle.<br/><br/>
+            
+            <b>Description physique :</b> Le Perce-Moelle n’est pas une créature unique comme son nom le suggère, mais une colonie de vers minuscules de quelques millimètres de long 
+            jusqu'à un centimètre, prenant en général une couleur brunâtre proche de la terre. Ils possèdent à l’avant de leur corps une rangée cylindrique de crocs acérés pouvant 
+            percer les os jusqu’à la moelle - d’où leur nom.<br/>
+            Leur principale caractéristique est de se réfugier dans les os des carcasses qu’ils trouvent - ou tuent. Lorsqu’un petit nombre de vers trouve une carcasse animale, il 
+            va la dévorer en commençant par la moelle, puis tous les tissus extérieurs, jusqu’à ne laisser que des os blanchis sans le moindre amas de chair. La colonie ainsi créée 
+            tisse ensuite à l’aide d’une soie particulièrement résistante des nouveaux tendons, avant d’animer les ossements de l’intérieur pour en faire une créature chimérique et 
+            squelettique dont la colonie se sert pour repartir en chasse, afin de perpétuer le cycle.<br/>
+            Les plus petites colonies prennent possession d’un amas d’os de la taille d’un petit loup, alors que les plus grandes, bien plus rares, peuvent se retrouver au contrôle 
+            d’un mastodonte d’ossements chimériques pouvant atteindre jusqu’à cinq mètres de haut.<br/><br/>
+            
+            <b>Comportement :</b> Le Perce-Moelle est une créature dotée d’un esprit de ruche, qui passe la moitié de sa vie à se nourrir, et l’autre à chasser. L’essaim repère ses 
+            proies avec les vibrations qu’elles émettent, que ce soit par leur voix ou bien par le bruit de leurs pas. Plus la colonie est massive, et plus elle est dangereuse et aura 
+            tendance à rechercher des proies massives. Une colonie ne possède pas de Reine, et aucun ordre social n’a l’air de prédominer dans l’organisation d’une colonie qui agit 
+            de concert par des mécanismes qui sont encore très mal compris.<br/>
+            Lorsqu’une colonie est assez grosse et lorsqu’elle trouve une nouvelle proie, il arrive qu’une partie d’elle se sépare pour devenir indépendante, et continuer à semer le 
+            chaos et la mort dans une nouvelle direction. La fragmentation d’une colonie est assez fréquente, donc, là où vous trouvez un squelette animé par des Perce-Moelles, soyez 
+            assurés que d’autres sont proches. Dans les deux cas, la moitié de la carcasse environ sert à nourrir la colonie existante et l'autre moitié de terrain de ponte. Les œufs 
+            éclosent très vite, dans l'heure, puis les bébés se goinfrent de chair avant de se réfugier à leur tour à l'intérieur des os pour les animer, et, à ce moment, ou bien 
+            rejoindre le corps principal, ou bien devenir leur propre colonie.<br/>
+            Si les Perce-Moelles sont loin d’être des fins stratèges en combat - se contentant de se ruer sur la créature la plus proche à portée - ils n’en sont pas moins redoutables. 
+            Même fendre leurs os n’a aucun effet, et si réussir à en briser un bien placé peut permettre de déstabiliser la créature quelques courtes secondes, elle se réagence en général 
+            rapidement pour continuer le combat. Ils se battent principalement en se servant des griffes, bois, ou d’os tranchants de créatures existantes. Une colonie a également tendance 
+            à agencer son « corps » pour avoir des appendices dévastateurs, massifs et garnis de piques osseuses. Ils sont néanmoins particulièrement vulnérables au feu, ainsi qu’à la foudre, 
+            des attaques puissantes de ces éléments pouvant griller une énorme partie d’une colonie en une attaque. A l’opposé, les dégâts perforants n’ont presque aucun effet, et les 
+            tranchants peinent à couper net les os des colonies les plus massives. Un ver forcé hors de son os aura tendance à rejoindre un nouvel os, ou bien à s'enfuir à la recherche 
+            d'un nouveau corps. Ils sont alors inoffensifs et vulnérables, même si leur petite taille et leur nombre les rendent difficiles à exterminer.<br/>
+            Si une colonie n’est pas facile à semer de par sa vitesse parfois surprenante - même pour les plus massives d’entre elles - elle ne chasse que rarement les proies trop véloces 
+            lui échappant trop longtemps, et préfère en général garder des forces pour des cibles moins farouches.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/6yey6ji.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Fehor,Kierm,Averos" data-danger="Élevée" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/nERxRzX.png);"></div>
+      <div class="infos">
+        <h3>Porte-sève</h3>
+        <div class="flex">
+          <span>Région <div>Partout</div></span>
+          <span>Dangerosité <div>Élevée</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 3 mois à 1 an<br/><br/>
+            
+            <b>Description physique :</b> Dès l’ingestion du fruit de la cramoisève (voir fiche de la plante 
+            dans <a href="https://orodia.forumactif.com/h12-herbier-minerais" target="_blank">l'herbier</a>), la plante amorce sa prise de contrôle. En quelques jours, 
+            les yeux du carnivore s’injectent de sang, virant au rouge orangé. Puis, lentement, une matière sombre, rugueuse et solide comme l’écorce de la plante, 
+            commence à recouvrir son crâne, avant de gagner le reste du corps. Sous la peau, de fines racines s’enroulent autour des organes et s’enfoncent dans les 
+            muscles, progressant méthodiquement jusqu’à l’échine. L’animal, vidé de ses réserves, fond à vue d’œil : son gras se consume, son corps s’amaigrit. Et 
+            pourtant, malgré cette déchéance, sa force croît. La plante s’insinue dans ses fibres musculaires, les renforce, les tend, les rend monstrueuses. Les hôtes 
+            survivent rarement plus d’un an. Mais plus la plante les dévore, plus ils deviennent puissants. Jusqu’à ce que leur corps cède, ou que leur esprit 
+            disparaisse entièrement. Au seuil de leur mort, une jeune pousse de cramoisève utilisera les dernières forces du cadavre pour pousser et éventuellement 
+            attirer un nouveau prédateur.<br/><br/>
+            
+            <b>Comportement :</b> Dès les premiers signes d’infection, l’hôte perd tout instinct de survie. Quel que soit l’animal contaminé, son comportement se 
+            transforme selon un schéma immuable, dicté par un unique objectif : assurer la propagation de la plante. Son agressivité explose. Il attaque sans distinction 
+            toute créature assez malchanceuse pour croiser sa route, poussé par une pulsion meurtrière nouvelle, brutale, irrésistible. L’instinct n’ordonne plus de fuir, 
+            ni même de chasser : il ordonne de tuer. Encore. Et encore. Pourtant, l’animal infecté ne se nourrit jamais de ses victimes. Il les massacre, les abandonne, 
+            sans un regard. C’est d’ailleurs l’un des rares signes permettant d’identifier leur présence : des charniers d’animaux intacts, sans traces de consommation, 
+            marquent souvent le passage de ces créatures. Ce carnage apparemment insensé a une fonction précise : démultiplier les hôtes potentiels via des affrontements, 
+            tout en éliminant d’éventuels herbivores: Moins il en reste de vivants, plus les semences ont de chances d’atteindre la maturité. Leur sang, saturé de sève, 
+            est le vecteur de cette propagation. Lorsque la victime de la créature contrôlée se défend et mord, elle se contamine. Souvent, cela importe peu car, de ce 
+            combat, une seule bête survit. Dans certains cas, le porte-sève s'en prend à un animal en meute, dès lors, le problème devient multiple.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/736x/a5/30/88/a530884479a9500471c23aa050375d5d.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Fehor" data-type="Vegetaux">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/SVRlBTZ.jpeg);"></div>
+      <div class="infos">
+        <h3>Raminari</h3>
+        <div class="flex">
+          <span>Région <div>Fehor</div></span>
+          <span>Nature <div>Végétal</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> Le Raminari, également appelé « Rami » « nettoyeur des forêts » ou « chancre noir », est un champignon se 
+            développant usuellement en nappes filamenteuses noirâtres sur les organismes morts – des règnes animal comme végétal – dont il 
+            favorise la décomposition.<br/><br/>
+            
+            Largement développé à travers les forêts fehroises dont il est endémique, le Raminari étend sporadiquement 
+            son territoire grâce au pléomorphisme sélectif lui permettant d’imiter les formes – tige, feuilles, fleurs et fruits – et de suivre 
+            l’expansion de la Cramoisève.<br/>
+            Si la recherche butte encore sur l’origine du phénomène, elle montre en revanche que l’ingestion parallèle des 
+            fruits du Raminari et de la Cramoisève permet au premier d’investir précocement les proies de la seconde, et de partager ces sources nutritives 
+            de leur trépas jusqu’à leur dégradation totale. Contrairement à la Cramoisève, le Raminari est alors généralement capable de poursuivre sa croissance
+            sous forme filamenteuse grâce aux matières organiques inertes à proximité. Ses fruits qui, s’ils présentent les mêmes traits que ceux de la Cramoisève, 
+            ne possèdent pas leur singulier parfum, peuvent persister jusqu’à deux semaines après disparition de leurs odorants voisins.<br/><br/>
+            
+	    <b>Effets :</b> Par son fonctionnement saprophyte, la forme filamenteuse du Raminari est un organisme bénéfique à l’écosystème des forêts fehroises. 
+            Sa version pléomorphe, bien que profitant du cycle d’infestation de la redoutable Cramoisève, demeure un hôte discret des proies de celles-ci, 
+            n’influençant ni le développement de l’une ni le trépas de l’autre. <br/><br/>
+            
+            <b>Usages :</b> On ne connait pas d’usage notable de la forme filamenteuse du Raminari. La fermentation de ses fruits produit un alcool ne différant de celui de la Cramoisève que 
+            par sa couleur davantage violacée que noire. Et son absence de tout effet tonifiant. Son ingestion est ainsi une déception sans nom pour qui pense avoir mis la main sur 
+            le précieux breuvage de Cramoisève, mais permet l’oubli rapide par son degré élevé d’alcool affranchissant rapidement de toute lucidité ou regrets.<br/><br/> 
+            
+            Longtemps délaissés comme ennuyants ersatz de la Cramoisève, les fruits du Raminari connaissent cependant un regain d’intérêt pour leur potentiel effet régénérateur des 
+            pouvoirs amputés par l’Ancrage. Un potentiel davantage à l’état de rumeur que notoriété publique, trouvant sa forme la plus aboutie dans de pécunieux laboratoires confidentiels 
+            et de clandestins ateliers peu scrupuleux. <br/>
+            
+            Vendus sous différentes appellations dont, entre autres, « Ramium », « Flux de Nyxar » et « Fluxar », ces produits expérimentaux sous 
+            forme de poudre, pâte ou boisson permettent aux Substrats tributaires de l’Ancrage de recouvrer transitoirement leurs pouvoirs amputés. Un effet volontiers aléatoire en 
+            pourcentage de récupération (et jamais au-delà d’une puissance standard), en délai et en temps d’action. Demandant une contrepartie tout aussi hasardeuse, 
+            embrassant tout un panel de possibilités, allant de simples paresthésies localisées à l’asthénie invalidante en passant par d’anxiogènes hallucinations. Ainsi qu’un 
+            tribut psychologique notable car, malgré ses nébuleuses caractéristiques marquant son statut inabouti, le produit imprime son pouvoir addictif sur l’usager par ses promesses 
+            comme ses propriétés intrinsèques. Apanage des cercles fortunés et des crapuleux réseaux, s’il évolue au gré d’un commerce discret, le Ramium sait ce faisant maintenir 
+            la dépendance, l’intérêt et le dévouement de ses rares adeptes.<br/><br/>
+            
+            A noter qu’en dehors du cas précis développé ci-dessus, le produit n’a aucun effet avantageant, notamment sur le tribut non magique versé 
+            par les Substrats, ni pour les initiés de Nyxar déjà en pleine possession de leurs pouvoirs, ni sur les êtres dépourvus congénitalement de ceux-ci, et ne peut 
+            permettre de rétablir la magie dans des lieux tels que les Prisons spécialisées dans l’antimagie.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/SVRlBTZ.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Kierm" data-danger="Élevée" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/WkvRq1Z.png);"></div>
+      <div class="infos">
+        <h3>Renkib</h3>
+        <div class="flex">
+          <span>Région <div>Kierm</div></span>
+          <span>Dangerosité <div>Élevée</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 70 ans<br/><br/>
+            
+            <b>Description physique :</b> Les renkib sont de gigantesques arachnides pouvant atteindre une dizaine de mètres de haut. Elles arborent une teinte vert boisé caractéristique des rares végétaux qui 
+            survivent au désert ardent de Kierm. Les renkib sont indubitablement l’une des espèces souveraines du Shaharasar et c’est une âpre bataille qui attend quiconque daignerait leur disputer cette couronne... 
+            Plutôt que de la soie, leur abdomen produit des excroissances en tout point semblable à certains cactus prisés de la faune et des locaux (souvent des Opuntia) pour l’eau précieuse qu’ils contiennent et 
+            leur chair nutritive. Le piège se referme lorsque les âmes innocentes portent aux lèvres ce fac-similé : ces faux cactus délivrent un puissant poison euphorisant. Il plonge ses victimes dans un rêve 
+            permanent, insidieux, un idéal où les morts ne le sont plus et où richesses et sécurité vous attendent. Vous ne vous rendrez même pas compte d’avoir rendu les armes, à genoux dans le sable, les yeux 
+            ne percevant plus guère la réalité et un sourire béat à jamais gravé sur le visage. Vous vivez désormais dans un autre monde, ignorant de votre propre corps jusqu’à ce que la mort s’empare de vous. 
+            Les renkib sont également hérissées d’épines gonflées de ce même poison, au contraire de ses crochets certes massifs (parfois de deux bons mètres de long) et acérés, mais au moins non venimeux. Prenez 
+            garde, une seule éraflure est suffisante. Il est à noter que ce venin peut être soigné par un médecin au prix d’un grand acharnement et d’une maigre chance de survie, car il n’existe aucun antidote 
+            connu hormis pratiquer un assainissement régulier de l’organisme et tenter de rappeler le patient à ses sens. Un mage chevronné de l’élément feu, voie Aegis, pourra certainement accomplir des miracles. 
+            Enfin, les renkib complètent leur panoplie défensive par une cuirasse aussi résistante qu’isolante afin de survivre aux températures extrêmes du désert. Cette armure est plus épaisse qu’une lame d’épée, 
+            néanmoins plus fine au niveau des jointures des pattes de même que sous le céphalothorax, plus fragile.<br/><br/>
+            
+            <b>Comportement :</b> Les renkib s’enfouissent dans le sable, l’abdomen surmonté de faux cactus affleurant à peine à la surface. Leur tête, vers le bas, est recourbée à quelques centimètres sous le sable, 
+            en attente de victimes imprudentes. Quand la faim les tenaille ou que le nombre de proies piégées est suffisant, leurs crochets remuent le sable pour ensevelir progressivement ses trouvailles jusqu’à sa 
+            gueule : elles se plaisent à suçoter leurs victimes durant plusieurs jours pour optimiser l’apport de protéines, inconscientes d’être dévorées vivantes. Les renkib ne s’extraient par extension quasiment 
+            jamais de leur couffin, ou uniquement pour se déplacer vers un meilleur territoire par exemple. Gare à qui les dérangera suffisamment pour les pousser à sortir de terre, car elles s’adonneront à de 
+            véritables massacres. De prime abord lentes et hagardes au sortir de leur torpeur, elles gagneront une vitesse saisissante au fil du temps et sont en mesure de grimper aisément les parois abruptes de 
+            tout versant rocheux. Solitaires, elles ne se reproduisent en outre que deux fois dans leur vie si elles parviennent à trouver un partenaire, n’étant guère très aiguillonnées par leurs instincts. Elles 
+            ne donnent qu’un à deux gros œufs (environ 1 mètre de hauteur), ce qui explique la rareté conséquente des spécimens, et la mère protégera sa progéniture jusqu’à ce que celle-ci soit capable d’être 
+            indépendante. Pour toutes ces raisons, les renkib sont en partie révérées par les Kiermens. Son poison est notamment réputé pouvoir offrir une fin douce et heureuse aux plus désespérés, et il est possible 
+            de croiser parfois quelques âmes volontaires se donnant en offrande aux grandes renkib... Pour les esclaves torturés depuis leur plus tendre enfance comme pour les patients mortellement malades et autres 
+            horreurs d’une existence nouée de tourments, ce venin est l’espoir de partir sans souffrance et de goûter enfin à un monde idyllique où rien n’aurait dérapé.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/mNB8j7Z.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Averos,Kierm" data-danger="Moyen" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/uZhoAWD.jpeg);"></div>
+      <div class="infos">
+        <h3>Roulgard</h3>
+        <div class="flex">
+          <span>Région <div>Averos, Kierm</div></span>
+          <span>Dangerosité <div>Moyen</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 20 ans<br/><br/>
+            
+            <b>Description physique :</b> Le roulgard est le cousin bien plus massif du gravalin. À mi-chemin entre la tortue et le pangolin, il mesure 2 m au garrot
+            pour une longueur équivalente, et pèse près d'une tonne. Une carapace d’écailles irisées garnie de petits pics recouvrent son dos, tandis que des plaques
+            plus fines protègent son visage. Ses pattes, particulièrement épaisses, sont armées de griffes aiguisées.<br/>
+            Ses écailles, d'une grande solidité, ont la particularité étonnante de réagir très rapidement en cas de dégâts. Si une écaille se retrouve abîmée, elle se détache immédiatement 
+            et est propulsée à toute vitesse pour protéger le reste du corps du roulgard de tout dégât supplémentaire. Cette projection est dangereuse compte tenu du poids et de la vitesse assez 
+            important de l’écaille. Un mauvais choc en plein sur le crâne peut s'avérer mortel. Une fois projetée, une nouvelle écaille se régénère en une seconde pour prendre la place de celle qui 
+            a été perdue. Un roulgard est capable de régénérer ainsi sa carapace jusqu’à deux fois entièrement (ou une seule et même écaille plusieurs centaines de fois), même si cela peut varier en 
+            fonction de son état de santé et de sa forme physique. S’approcher trop près de lui est tout aussi dangereux, car capables de sentir les vibrations proches, ils n'hésitent pas à donner un 
+            coup de griffe rapide à quiconque viendrait les importuner.<br/>
+            Si tuer un roulgard est déjà un exploit, il n'en vaut guère la chandelle : bien trop lourdes pour être utilisables dans toute forme d’artisanat, le seul intérêt de ces écailles reste 
+            l'art grâce à leur couleur irisée.<br/><br/>
+            
+            <b>Comportement :</b> Lent et pataud, le roulgard est un herbivore solitaire assez puissant pour décrocher l’écorce des arbres locaux et se nourrir directement de bois. 
+            Cette créature est ruminante et son estomac réputé capable de dissoudre n’importe quoi selon les légendes, même des pierres précieuses ou des roches. Ils n’ont néanmoins jamais 
+            été observés en train de manger des minéraux.<br/>
+            Tout comme leur cousin le gravalin, ils utilisent leurs griffes pour creuser des terriers dont ils bloquent l’entrée avec leur carapace lorsqu’ils ne partent pas se nourrir. 
+            Cela permet aussi aux femelles de protéger leur couvée. Lors de la saison des amours, ils émettent de grands cris graves proches des infrasons semblant presque faire vibrer le sol 
+            sur plusieurs kilomètres. C’est ainsi que deux individus de sexe opposé peuvent alors se retrouver.<br/>
+            Son mode de vie et ses capacités défensives remarquables ne le rendent pas spécialement agressif. Néanmoins, plusieurs spécimens ont été récemment observés en train 
+            d’attaquer des charrettes en bois, dont ils raffolent. Très patients, ils n’hésitent parfois pas à bloquer complètement une route commerciale avec leur corps massif et attendre 
+            la nuit ou l’abandon de charrette pour s’en repaître ensuite. Ils sont également assez intelligents pour le faire dans des endroits où les contourner ou faire demi-tour est impossible, 
+            dans des gorges étroites, dans des routes à flanc de montagne, ou d’autres endroits à la végétation dense.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/uZhoAWD.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Averos" data-type="Minerais">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/GuwYm2J.png);"></div>
+      <div class="infos">
+        <h3>Solis</h3>
+        <div class="flex">
+          <span>Région <div>Averos, carrières de pierres</div></span>
+          <span>Nature <div>Minerai rocheux</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> Le Solis est une roche pâle et mate de couleur blanche. Assez poudreuse à l'état naturel, un court processus 
+            de raffinage dans de gros fours permet de grandement augmenter sa solidité.<br/><br/>
+            
+            <b>Effets :</b> Le Solis a une capacité d'absorption de la chaleur hors du commun. Lorsque la pierre est proche d'une source de chaleur ou 
+            sous les rayons du soleil, celle-ci absorbera la quasi-totalité de l'énergie thermique lui arrivant dessus. En parallèle, elle renvoie la 
+            chaleur stockée de manière très diffuse et douce. Ainsi, un cailloux de Solis plongé dans un brasier pendant quelques minutes pourra vous 
+            réchauffer les mains pendant plusieurs heures. Attention tout de même, la capacité d'absorption du Solis est limitée (proportionnelle à sa 
+            taille), exposée a trop de chaleur sans pouvoir s'en débarrasser la pierre pourrait éclater brutalement.<br/><br/>
+            
+            <b>Usages :</b> Le solis est principalement utilisé comme matériau de construction par les Averans. Cela permet aux routes et bâtiments de 
+            leurs plus grandes villes de ne jamais souffrir des grands froids du continent. Se gorgeant de la lumière du soleil pendant la journée, 
+            cette chaleur est irradiée dans toute la ville en continu même pendant la nuit, empêchant les températures de tomber dans le négatif.<br/><br/>
+            
+            Ne relâchant sa chaleur que de manière très lente et diffuse, il n'est pas possible de cuisiner avec des pierres de Solis. Cependant il est 
+            commun pour les habitants de s'en servir comme chauffe mains ou autres moyens d'éviter les engelures. Il n'est pas rare pour les familles de 
+            placer des petites boules de Solis au-dessus du feu afin de pouvoir les garder dans sa poche la journée, ou de les mettre dans ses chaussures 
+            le soir, afin de faire sécher le cuir et rendre le froid plus supportable.<br/><br/>
+            
+            Grâce aux échanges internationaux, les connaissances kiermennes en matière de tissage fin ont permis une récente découverte. La poudre de 
+            Solis possédant les mêmes propriétés, il est possible d'en incorporer sur des vêtements en suivant une méthode de tissage particulière permettant 
+            aux grains d'être emprisonnés dans le tissu. On a pu ainsi voir l'apparition de "capes chaudes" très prisée des Averans. Beaucoup plus légères et 
+            fines que leurs homologues rembourrées en laine et autre matériaux isolants, une nuit prêt du feu et votre corps seras enveloppé d'une douce 
+            chaleur pendant la journée. Facilitant grandement les voyages dans le grand froid. La poudre devant être assez fine et diffuse pour ne pas trop 
+            alourdir la cape, l'effet reste léger et assez court. Cela ne remplace pas toute la panoplie du marcheur des neiges, mais c'est un ajout plus 
+            qu'agréable.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/736x/79/19/5f/79195f37b60f2969089d0c58ebc39d84.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Kierm" data-danger="Faible" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/zBd2TOo.png);"></div>
+      <div class="infos">
+        <h3>Tolbrul</h3>
+        <div class="flex">
+          <span>Région <div>Kierm</div></span>
+          <span>Dangerosité <div>Faible</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 7 ans<br/><br/>
+            
+            <b>Description physique :</b> Grand saurien quadrupède, le tolbrul est taillé pour évoluer dans un milieu naturel aussi hostile que les confins du désert de Shaharasar. Pour près d’un mètre de longueur de 
+            la tête à la queue, ce rampant est un habile grimpeur. Ses très longues griffes lui permettent en effet d’appréhender les invisibles prises rocheuses dans son environnement et sa silhouette, plutôt trapue 
+            au demeurant, est capable de belles prouesses de vitesse sur de courtes distances. Le cuir en écailles de tolbrul est fort prisé des locaux pour ses aptitudes thermorégulatrices : elles octroient au reptile 
+            une armure décente contre l’intensité permanente du soleil car leur kératine est constellée de facettes qui diffractent habilement la chaleur, bien que moins utiles par les nuits glaciales du désert... 
+            Animal à sang froid par essence, le tolbrul a donc développé un autre outil pour survivre aux nuits. Sa crête crânienne osseuse de même qu’une crête caudale peuvent se déployer jusqu’à constituer une 
+            membrane capable d’emmagasiner la chaleur solaire. Celle-ci peut être stockée jusqu’à 24 heures d’affilée par la créature et soigneusement diffusée au reste de son corps au fil des heures. Le tolbrul 
+            peut également ouvrir brusquement ses membranes pour décourager un éventuel prédateur, libérant sur ses assaillants une chaleur suffocante proche de l’embrasement, agrémenté d’un vif flash de lumière 
+            parfois doté d’étincelles. Si ses morsures sont désagréables, ses crocs sont en réalité minuscules et davantage destinés à mâcher ses proies qu’à attaquer.<br/><br/>
+            
+            <b>Comportement :</b> Le tolbrul est carnivore. Guère à l’aise sur le sable versatile, il évolue proche des concrétions rocheuses éparpillées dans le désert et sort aux heures du jour que peu d’autres 
+            prédateurs tentent de lui disputer, protégé par son armure d’écailles régulatrices. Il chasse ainsi petits rongeurs, insectes, scorpions et autres araignées dans les anfractuosités des reliefs, à l’affût 
+            de toutes ces proies pensant avoir trouvé refuge pour la journée dans une agréable obscurité : il les déloge de leur failles grâce à ses longues griffes filiformes, ne craignant pas même la piqûre des 
+            scorpions. Leur dard ne perce pas son cuir, qui ne résisterait en revanche pas aussi longtemps face à un prédateur de grande envergure ou l’acharnement d’une lame aiguisée. Le tolbrul n’est pas un très 
+            grand courageux. Il privilégiera toujours la fuite s’il le peut, sous la forme d’un court sprint sur ses pattes courtaudes. Mis dos au mur ou incertain de la conduite à suivre, il déploiera en dernier 
+            recours sa dernière arme d’intimidation, quitte à ne plus avoir de réservoir de chaleur pour la nuit : ses crêtes solaires, capables d’infliger de douloureuses brûlures à ses assaillants. Le tolbrul est 
+            généralement solitaire et ne se retrouve en pair que le temps des périodes de reproduction, après quoi la femelle pond une trentaine d’œufs dans une anfractuosité propice. Très peu parviendront au terme 
+            de leur incubation après 2 mois, pratiquement laissés à l’abandon par la femelle.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/tboOgU9.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Kierm, Fehor, Averos" data-type="Minerais">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/UMEHWeW.png);"></div>
+      <div class="infos">
+        <h3>Tremblevoix</h3>
+        <div class="flex">
+          <span>Région <div>Partout</div></span>
+          <span>Nature <div>Minerai</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> Le Tremblevoix est un minerai friable d’une couleur vert-de-gris aux quelques nuances cuivrées, parcouru de veines 
+            d’un jaune d’or rappelant la foudre. Il est très difficile d’extraire une pierre de Tremblevoix de plus de 20 centimètres de diamètre compte 
+            tenu des propriétés de la pierre. Très friable, encore plus que de la craie, il semble vibrer délicatement lorsque tenu en main. Cela le rend 
+            impossible à tailler de façon précise et la plupart des pierres ont souvent des bords crénelés et chaotiques.<br/><br/>
+            
+            <b>Effets :</b> Le Tremblevoix a la faculté de capter et d’amplifier les sons. Cela permet d’amplifier les sons proches et de faire porter 
+            une voix plus loin que ce qu’elle pourrait. La pierre étant néanmoins très friable, elles s’abiment très vite et s’effritent, avant de devenir 
+            inopérables dès lors que la pierre fait moins de 5 centimètres de diamètre.<br/>
+            
+            Leur minage est d’ailleurs particulièrement difficile tant, dans un filon de Tremblevoix, un coup de pioche mal placé peut produire une réaction 
+            en chaîne amplifiant le son jusqu’à percer les tympans des mineurs au mieux, ou faire complètement s’effondrer la galerie au pire et enterrer 
+            vivant les mineurs. Il arrive d’ailleurs parfois de trouver des filons de Tremblevoix dans certaines mines qui peuvent alors causer de graves accidents.<br/><br/>
+            
+            <b>Usages :</b> Le Tremblevoix sert principalement dans les grands évènements afin de laisser les personnages importants être entendus par la 
+            foule au loin. Cela permet de ne pas avoir à recourir à des crieurs transmettant les messages importants dans des grandes foules et d’éliminer 
+            le risque d’erreur de compréhension.<br/>
+            
+            On le trouve également dans certains théâtres ou opéras afin d’en améliorer l’acoustique ou de rendre les acteurs plus audibles pour le fond de la salle. 
+            Les difficultés de minage de cette pierre la rendent néanmoins très coûteuse et l’on ne la trouve que dans les établissements les plus huppés.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/1200x/60/a3/d5/60a3d5e25692d78db7cc08a656f41849.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Fehor,Kierm,Averos" data-danger="Inoffensif" data-domptabilite="Monture">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/4ju9XYG.png);"></div>
+      <div class="infos">
+        <h3>Tsagaanoï</h3>
+        <div class="flex">
+          <span>Région <div>Partout</div></span>
+          <span>Dangerosité <div>Inoffensif</div></span>
+          <span>Domptable <div>Monture volante</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 20 ans<br/><br/>
+            
+            <b>Description physique :</b> Les Tsagaanoï ont une stature frêle et élancée malgré leur 2 mètres 30 au garrot. Leurs mouvements ne sont jamais dénués d’une certaine élégance gracile, le port altier, 
+            taillés pour mieux se fondre dans les courants aériens plutôt que d’y résister. Ils possèdent une excellente régulation sanguine en mesure de résister aux températures chaudes les plus extrêmes et leur 
+            plumage s’ébouriffe naturellement lorsque nécessaire pour créer une meilleure circulation de l’air frais de sorte à stabiliser leur organisme. Composé d’une kyrielle de vertèbres cervicales, leur long 
+            cou souple contribue pour beaucoup à leur apparence princière. Le crâne est surmonté d’une crête sensible aux courants aériens, mais également utilisée en période de reproduction pour séduire un 
+            partenaire : les mâles arborent une huppe impressionnante de plumes sombres, tandis que celle des femelles est plus courte quoique plus touffue. L’avant de leur corps est recouvert d’un plumage 
+            nacré aux dentelures noires au contraire de la croupe et de la queue qui arborent un pelage ras semblable à du velours. Les pattes arrières, félines, sont d’ailleurs d’une puissance musculaire plus 
+            importante que les pattes avant et servent à projeter l’animal dans les airs  ou à sauter des hauteurs non négligeables. La queue est aussi longue que le corps lui-même et se révèle fort utile pour 
+            maintenir l’équilibre du tsagaanoï autant en vol que sur terre. Il est à noter que plusieurs spécimens sont susceptibles d’arborer des stries de plumes rouges sur les ailes et le bout de la queue, 
+            nuances tout à fait prisées par les éleveurs et leurs acheteurs.<br/><br/>
+            
+            <b>Comportement :</b> Les tsagaanoï répondent à un régime alimentaire piscivore, bien que capables en cas de disette de se nourrir de graines ou de petits mammifères tels que des musaraignes, même si 
+            cela ne leur apporte guère tous les nutriments requis. À ce titre, ils sont particulièrement friands des milieux chauds et aquatiques, et n’aiment rien autant que les surfaces d’eau peu profondes dans 
+            lesquelles ils trouvent pitance. Ils s’épanouissent par conséquent dans les marais, les jungles, les savanes ou encore les oasis, mais se montrent capables de survivre à des milieux beaucoup plus froids 
+            à l’exception des contrées les plus extrêmes d’Averos. Dans ces circonstances, il est de bon aloi de recouvrir son tsagaanoï d’épaisses couvertures et de tapis de selle spécifiques afin de protéger leur 
+            mince corpulence du froid mordant, sans quoi votre monture risquerait de trouver une fin malencontreuse en haute montagne. Ces animaux sont en outre des grimpeurs absolument remarquables, d’une agile 
+            habileté très appréciable dans les environnements étriqués à l’image de leurs milieux naturels. Ils n’ont en effet pas leur pareil pour se fondre dans les jungles denses et pour se jouer de la touffeur 
+            moite de la végétation omniprésente. S’ils peuvent brièvement accélérer sur la terre ferme, ils restent néanmoins davantage à leurs aises en vol, handicapés par leurs pattes avants qui ne sauraient 
+            suivre un rythme effréné car plus efficaces pour dénicher poissons et crustacés dans les eaux troubles. Les tsagaanoï sont ovipares et plutôt solitaires par essence de même que strictement pacifiques. 
+            Ils détiennent pour autant un tempérament astucieux et joueur, complexe par moment à éduquer pour les éleveurs moins expérimentés.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/BdDU1pD.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Kierm, Fehor" data-type="Vegetaux">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/c3ewiZe.png);"></div>
+      <div class="infos">
+        <h3>Typha des marais</h3>
+        <div class="flex">
+          <span>Région <div>Marais de Kierm et Fehor</div></span>
+          <span>Nature <div>Végétal</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> La Typha des marais est une plante grandissant comme son nom l’indique dans les biomes marécageux d’Orodia. 
+            D’une couleur généralement d’un rouge rosé, et à la fleur cireuse en forme d’un tube s’ouvrant pour exposer ses quelques pistils, 
+            elle dépasse rarement la vingtaine de centimètres de large. La plupart des individus ont néanmoins des tailles assez différentes et 
+            il est possible qu’une Typha âgée ne fasse que quelques centimètres de haut et soit plus petite qu’une plante plus jeune. Les plantes 
+            d’un jeune âge sont néanmoins plus fines et leurs sécrétions légèrement moins gluantes. Une typha des marais vit en général trois années.<br/>
+            
+            La plante est couverte d’une substance légèrement gluante mais, contrairement aux apparences, ne l’utilise pas pour capturer des 
+            insectes. Elle possède néanmoins quelques propriétés insecticides et permet de protéger la plante. Cette sécrétion gagne néanmoins 
+            en efficacité avec l’âge de la plante. Elle est en général prélevée en râclant les pétales de la plante délicatement avec une lame.<br/><br/>
+            
+            <b>Effets :</b> Si la plante en elle-même n’est ni comestible ni réellement utilisable dans l’artisanat, ses sécrétions possèdent 
+            plusieurs propriétés intéressantes. Celles d’une jeune plante, lorsque ajoutée à un récipient contenant de l’eau douce contaminée, 
+            permet de faire précipiter les impuretés et de rendre les trois premiers quarts supérieurs potables, les débarrassant de tout 
+            parasite ou autre contamination. Ces mêmes sécrétions sont également utilisées par certains médecins en tant que traitement 
+            anti-parasitaire. Elle ne retire pas les minéraux du breuvage et ne permet pas de dessaler l’eau de mer. Le goût du breuvage 
+            est néanmoins particulièrement amer après avoir été purifié, et très peu agréable.<br/>
+            
+            Néanmoins lorsque les sécrétions proviennent d’une plante plus âgée, elles provoquent aussi divers effets indésirables tels 
+            que des hallucinations, des vertiges, des crises de paranoïa ainsi qu’une désorientation assez forte pouvant durer jusqu’à trois 
+            jours. Le poison des sécrétions des plantes plus âgées se dissout dans l’eau, et si l’appliquer à une gourde permet de la purifier 
+            d’autres parasites ou effets indésirables, il empoisonne aussi la partie “potable” de l’eau. Si ce poison n’est pas mortel, il peut 
+            vite mener un individu peu vigilant à se perdre en milieu sauvage.<br/>
+            
+            Ces sécrétions perdent en effet environ deux jours après leur prélèvement de la plante.<br/><br/>
+            
+            <b>Usages :</b> La Typha des Marais sert en général en tant que dernier recours à des aventuriers ou voyageurs en recherche d’eau potable dans 
+            les marais ou les jungles. Seul un herboriste compétent saura différencier une jeune pousse d’une plante adulte de petite taille et éviter tout 
+            empoisonnement. Même si parfois, certains n’hésitent pas à l’utiliser simplement pour éviter de mourir de déshydratation et ainsi remettre 
+            leur sort à Nyxar.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/1200x/83/a5/c7/83a5c7c8d4503eaa7357aa6fa6a422aa.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Kierm, Fehor, Averos" data-type="Vegetaux">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/hi16h9n.png);"></div>
+      <div class="infos">
+        <h3>Vrilleuse d’Aganju</h3>
+        <div class="flex">
+          <span>Région <div>Partout</div></span>
+          <span>Nature <div>Végétal</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> La Vrilleuse d’Aganju est une plante à fleur de la jungle de Kierm qui a été cultivée et domestiquée pour la 
+            première fois aux jardins du même nom par un prêtre botaniste en 4997. Elle mesure en général une trentaine de centimètres de haut. 
+            Cette plante à fleur insectivore possède de larges pétales roses ainsi qu’une structure complexe en son centre garnie de pistils et 
+            d’autres renflements de sa tige pouvant parfois faire penser à un serpent. Sa tige est également garnie de diverses pointes effilées 
+            et piquantes.<br/>
+            
+            Si la plante est initialement tropicale, elle s’adapte relativement bien à des climats plus frais et en dehors du désert du Shaharasar 
+            et des pics enneigés de la Morznava on peut désormais la trouver pratiquement partout depuis que l’homme l’a ramené dans de nouveaux 
+            écosystèmes où elle se place désormais en tant qu’espèce invasive. Une plante peut vivre en général jusqu’à cinq ans.<br />
+            
+            Sa caractéristique principale est que sa structure centrale est capable de vibrer extrêmement rapidement et de produire des sons aigus 
+            se trouvant à la frontière de l’audition humaine. Ils peuvent être entendus jusqu'à environ 5 mètres de distance même s'ils restent 
+            relativement discrets pour l'oreille humaine, très proches des ultrasons. La plante ne chante environ que dix minutes par heure en 
+            moyenne. Ces sons ont comme effet d’attirer à elle les insectes, sur lesquels les pétales se referment ensuite jusqu’à ce que sa proie 
+            finisse englué sur la structure centrale de la plante, puis digéré. Si l’effet de ce chant sur les races intelligentes d’Orodia n’a 
+            jamais été démontré, le prêtre ayant découvert la plante et l’ayant cultivée est devenu complètement fou. La légende court depuis parmi 
+            les plus superstitieux que ce chant n’est pas complètement inoffensif pour la psyché.<br />
+            
+            La plante possède un cycle de reproduction court et reste fertile la plupart de l’année. Lorsqu’elle a assez d’énergie et que le vent 
+            souffle, une Vrilleuse va se servir de ses vibrations pour propulser des petites particules de pollen au gré des vents. Les graines 
+            produites ensuite par ce phénomène lors de la fécondation d’une plante par une autre ne sont guères plus grandes et suivent alors le 
+            même moyen de transport jusqu’à trouver un sol fertile. Si peu de graines de Vrilleuses survivent en général, leur nombre faramineux 
+            et la grande distance de parcours de ses graines et son pollen leur permet de s’étendre rapidement.<br/><br/>
+            
+            <b>Effets :</b> Les vibrations de la plante attirent les insectes volants vers elle, qui sont ensuite dévorés par celle-ci. Si cela 
+            en fait un compagnon très agréable à avoir dans une maisonnée si l’on peut supporter son chant, plusieurs colonies de ces plantes 
+            ont récemment fleuri dans la forêt fehroise ou la toundra averanne et menacent certaines populations d’abeilles et autres insectes 
+            pollinisateurs ce qui pose parfois problème pour certaines récoltes.<br/><br/>
+            
+            <b>Usages :</b> Les rumeurs que leur chant peut rendre fou n’ont néanmoins pas dissuadé certaines maisonnées de faire l’acquisition 
+            d’une telle plante en pot. Assez peu demandeuses en soleil, en eau, et en entretien, elle permet d’obtenir un espace de vie relativement 
+            dégagé de toute nuisance d’insectes volants.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/1200x/e6/35/30/e6353056b1522e401a36ee87e2115f5d.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-type="Creatures" data-region="Kierm" data-danger="Moyen" data-domptabilite="Non domptable">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/SqaLT50.png);"></div>
+      <div class="infos">
+        <h3>Yaqtal</h3>
+        <div class="flex">
+          <span>Région <div>Kierm</div></span>
+          <span>Dangerosité <div>Moyen</div></span>
+          <span>Domptable <div>Non domptable</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Durée de vie :</b> 25 ans<br/><br/>
+            
+            <b>Description physique :</b> Le yaqtal n’est certes pas le plus à craindre dans les profondeurs de la jungle de Kierm, il reste cependant impressionnant avec ses 4 mètres de long sur 2 mètres de hauteur 
+            au garrot. Les femelles sont reconnaissables de par leur couleur vert irisé, au contraire des mâles qui non contents d’être plus petits, arborent aussi des nuances marrons. Les yaqtal possèdent un total 
+            de six pattes. Quatre sont des membres locomoteurs, surmontés de griffes protubérantes destinées à l’attaque et à la stabilité lorsqu’elles doivent percer l’écorce des arbres. Les yaqtal présentent sur 
+            leur dos une paire de ravisseuses pour compléter ce tableau, deux pattes dorsales en forme de faux chitineuses crénelées de piques : elles sont capables de se détendre et de se replier à une vitesse 
+            vertigineuse pour mieux tuer, lacérer ou immobiliser. Les avant-pattes et le crâne sont pour leur part recouverts de plaques chitineuses vert sombre iridescentes, plus solides que leur corps au demeurant 
+            fragile. Le museau des yaqtal n’est pas sans rappeler leur appartenance à la catégorie des reptiles, agrémenté d’une nuée de crocs pointus de même que d’iris fendues leur procurant une vision thermique 
+            idéale pour distinguer leurs proies de la végétation luxuriante. Leur appendice caudal n’est pas non plus inutile si un yaqtal parvient à vous prendre par surprise… Ressemblant fortement à une longue 
+            feuille de plante inoffensive, leur queue est surmontée d’un dard dont la piqure est non seulement douloureuse, mais également venimeuse. Ils produisent de fait un venin hallucinogène non mortel, tout 
+            à fait suffisant pour vous rendre hagard et hystérique au cœur de la jungle hostile.<br/><br/>
+            
+            <b>Comportement :</b> Carnivores et ponctuellement insectivores, les yaqtal sont d’un tempérament sournois. Ils usent et abusent de leur camouflage naturel et de leur aisance pour escalader les arbres 
+            immenses de la jungle dans le but de tendre des embuscades aux proies qu’ils traquent. Peu résistants ou particulièrement puissants, ils compensent en effet ces défauts par une rapidité explosive, 
+            aussi vif qu’agiles : ils aiment à se laisser tomber du haut des branches sur les créatures esseulées qui croisent leur chemin, cherchant à tuer vite et bien. Par ailleurs, là où vous trouverez un 
+            yaqtal, vous en trouverez probablement deux… Les yaqtal s’adjoignent un partenaire pour la vie et peuvent se montrer extrêmement vindicatifs à proximité des nids, pondus à l’abri des racines d’arbres 
+            noueux. Lorsque la période précédant l’accouplement s’avère particulièrement rude et chiche en ressources, il arrive que la femelle yaqtal n’ait d’autres recours que de dévorer son partenaire, poussée 
+            par ses instincts à privilégier la confection des œufs grâce à l’apport de protéines. Une fois ceux-ci éclos, les femelles concernées sombrent néanmoins progressivement dans une folie maladive, puis 
+            périssent au bout d’environ un an. Les locaux soupçonnent l’affaissement de leur poche à poison, volontairement retournée contre elles-mêmes dans un refus déroutant de trouver un autre compagnon. Il est 
+            à noter que les kiermens prélèvent ce venin et s’en servent en tant que psychotrope. A très faible dose, il offre la possibilité de réguler les humeurs et calme les patients.<br/><br/>
+            
+            <center><a href="https://2img.net/i.imgur.com/DjRgLio.jpeg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <!-- DEBUT CREATURE -->
+    <div class="creature" data-region="Fehor" data-type="Minerais">
+      <div class="img" style="background-image: url(https://2img.net/i.imgur.com/0YhHNgs.png);"></div>
+      <div class="infos">
+        <h3>Zoïline</h3>
+        <div class="flex">
+          <span>Région <div>Fehor, brèche de Zoïlakh</div></span>
+          <span>Nature <div>Rocheuse et organique</div></span>
+        </div>
+        <div class="flex cache">
+          <span><div>
+            <b>Description :</b> Trouvable dans les sombres recoins de la brèche, la Zoïline ajoute beaucoup à l'étrangeté du paysage. Leur 
+            apparition n'est pas naturelle, elle est trouvable à même le sol souvent enfouie sous la cendre ou la terre. Elle peut aussi s'être 
+            retrouvée piégée dans les formations cristallines flottantes propre à ce lieu. Résultats de la funeste fusion d'une magie destructrice, 
+            d'être vivants pulvérisés et de roche fondue cette pierre arbore une couleur noire violacée. Certains morceaux sont semi transparents, 
+            laissant voir une sorte de matière blanchâtre violacée mouvante à l'intérieur, faisant penser à un liquide. Cela semble être purement un 
+            effet d'optique car même éclatée en morceaux, rien ne coule de cette roche.<br/><br/>
+            
+            <b>Effets :</b> En raison de sa très faible popularité auprès du public, les causes des effets de la Zoïline n'ont pas été investiguées 
+            en détails. Ce qu'on peut facilement observer en revanche, est la particularité de la pierre à réagir au contact d'objets ou individus bénis 
+            par Nyxar. Lorsque c'est le cas, la pierre semble vibrer et on peut y voir l'étrange liquide laiteux s'agiter. Elle permet donc de savoir 
+            si un objet est enchanté ou si quelqu'un possède de la magie.<br/><br/>
+            
+            <b>Usages :</b> Il n'y a aucun usage officiel de la Zoïline. Conséquence directe de la catastrophe ayant frappé Novalia et ses alentours, 
+            l'opinion publique refuserait catégoriquement l'exploitation d'une telle ressource: autant broyer les os des morts pour en faire de la farine.<br/><br/>
+            
+            Cependant, les effets de la pierre restent convoités par beaucoup et elle est très populaire au marché noir. Permettant d'identifier des mages 
+            ou objets enchantés, les grands magnats du crime la portent souvent en bijoux. Avec elle, ils vérifient l'authenticité des enchantements maudits 
+            qu'ils achètent ou s'assurent que leurs interlocuteurs ne sont pas dangereux. Mais son utilisation n'est pas liée au crime, il arrive souvent 
+            à la garde de confisquer ces objets à des aventuriers et autres explorateurs qui s'en servent pour mieux analyser leur environnement.<br/><br/>
+            
+            Enfin, de manière assez honteuse et cachée, certains enquêteurs ou gardes ont parfois recours à cette pierre afin d'accélérer leurs enquêtes 
+            ou confirmer des soupçons. Vous n'en verrez jamais la couleur dans des rapports officiels, ce genre de trouvailles étant attribuées à l'intuition 
+            de l'inspecteur ou autres éléments invérifiables.<br/><br/>
+            
+            <center><a href="https://i.pinimg.com/736x/b4/87/01/b48701a065a549ca6d4bf4da5cac2c46.jpg" target="_blank">Voir l'image en grand</a></center>
+          </div></span>
+        </div>
+      </div>
+    </div>
+    <!-- FIN CREATURE -->
+    <div class="no-result hidden" id="noResult">Aucune fiche ne correspond à votre recherche.</div>
+  </div>
+    
+  </div>
+
+  <script>
+    let activeFilters = {
+      region: "",
+      type: "",
+      danger: "",
+      domptabilite: "",
+      search: ""
+    };
+
+    function normalizeText(str) {
+      return str.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "'").replace(/\s+/g, " ").trim();
+    }
+
+
+    // Version "sans accents ni majuscules" d'un texte, avec la correspondance vers les positions d'origine
+    function foldText(text) {
+      let folded = "";
+      const map = [];
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const f = ch === "’" ? "'" : ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        for (let k = 0; k < f.length; k++) {
+          folded += f[k];
+          map.push(i);
+        }
+      }
+      return { folded, map };
+    }
+
+    // Positions (dans le texte d'origine) des mots recherchés
+    function findRanges(entry, terms) {
+      const { folded, map } = entry;
+      const ranges = [];
+      terms.forEach(term => {
+        let from = 0;
+        let idx;
+        while ((idx = folded.indexOf(term, from)) !== -1) {
+          ranges.push([map[idx], map[idx + term.length - 1] + 1]);
+          from = idx + term.length;
+        }
+      });
+      ranges.sort((a, b) => a[0] - b[0]);
+      const merged = [];
+      ranges.forEach(r => {
+        const last = merged[merged.length - 1];
+        if (last && r[0] <= last[1]) {
+          last[1] = Math.max(last[1], r[1]);
+        } else {
+          merged.push([r[0], r[1]]);
+        }
+      });
+      return merged;
+    }
+
+    function textNodesOf(root) {
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      return nodes;
+    }
+
+    // Préparation faite une seule fois au chargement (avant l'ajout des boutons "EN SAVOIR +")
+    const searchIndex = new Map();
+    const originalHTML = new Map();
+    const foldCache = new Map();
+    const highlighted = new Set();
+    document.querySelectorAll(".creature").forEach(creature => {
+      searchIndex.set(creature, normalizeText(creature.textContent));
+      const infos = creature.querySelector(".infos");
+      originalHTML.set(creature, infos.innerHTML);
+      foldCache.set(creature, textNodesOf(infos).map(node => foldText(node.nodeValue)));
+    });
+
+    const MIN_HIGHLIGHT_LENGTH = 3;   // pas de surlignage en dessous de 3 lettres
+    const MAX_HIGHLIGHTS = 600;       // plafond de surlignages par recherche
+    let highlightBudget = 0;
+
+    function clearHighlights(creature) {
+      if (highlighted.has(creature)) {
+        creature.querySelector(".infos").innerHTML = originalHTML.get(creature);
+        highlighted.delete(creature);
+      }
+    }
+
+    function highlightIn(creature, terms) {
+      if (highlightBudget <= 0) return;
+      const nodes = textNodesOf(creature.querySelector(".infos"));
+      const cache = foldCache.get(creature);
+      nodes.forEach((node, n) => {
+        const ranges = findRanges(cache[n], terms);
+        for (let i = ranges.length - 1; i >= 0 && highlightBudget > 0; i--) {
+          const range = document.createRange();
+          range.setStart(node, ranges[i][0]);
+          range.setEnd(node, ranges[i][1]);
+          const mark = document.createElement("mark");
+          mark.className = "search-hit";
+          range.surroundContents(mark);
+          highlighted.add(creature);
+          highlightBudget--;
+        }
+      });
+    }
+
+    function setupFilterButtons(groupId, filterKey) {
+      const group = document.getElementById(groupId);
+      const buttons = group.querySelectorAll("button");
+
+      buttons.forEach(button => {
+        button.addEventListener("click", () => {
+          if (button.classList.contains("active")) {
+            button.classList.remove("active");
+            activeFilters[filterKey] = "";
+          } else {
+            buttons.forEach(btn => btn.classList.remove("active"));
+            button.classList.add("active");
+            activeFilters[filterKey] = button.dataset.value;
+          }
+          applyFilters();
+        });
+      });
+    }
+
+    function applyFilters() {
+      const creatures = document.querySelectorAll(".creature");
+      const allTerms = activeFilters.search ? normalizeText(activeFilters.search).split(" ").filter(Boolean) : [];
+      const hlTerms = allTerms.filter(t => t.length >= MIN_HIGHLIGHT_LENGTH);
+      highlightBudget = MAX_HIGHLIGHTS;
+
+      creatures.forEach(creature => {
+        const matchRegion = !activeFilters.region || creature.dataset.region.split(',').map(r => r.trim()).includes(activeFilters.region);
+        const matchType = !activeFilters.type || creature.dataset.type === activeFilters.type;
+        const matchDanger = !activeFilters.danger || creature.dataset.danger === activeFilters.danger;
+        const matchDomptabilite = !activeFilters.domptabilite || creature.dataset.domptabilite === activeFilters.domptabilite;
+
+        const terms = allTerms;
+        const text = searchIndex.get(creature) || "";
+        const matchSearch = terms.every(t => text.includes(t));
+
+        if (matchRegion && matchType && matchDanger && matchDomptabilite && matchSearch) {
+          creature.classList.remove("hidden");
+        } else {
+          creature.classList.add("hidden");
+        }
+
+        clearHighlights(creature);
+        if (hlTerms.length && !creature.classList.contains("hidden")) {
+          highlightIn(creature, hlTerms);
+        }
+      });
+
+      const anyVisible = document.querySelector(".creature:not(.hidden)");
+      document.getElementById("noResult").classList.toggle("hidden", !!anyVisible);
+    }
+
+    let searchTimer;
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      const value = e.target.value;
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        activeFilters.search = value;
+        applyFilters();
+      }, 250);
+    });
+
+    setupFilterButtons("regionButtons", "region");
+    setupFilterButtons("typeButtons", "type");
+    setupFilterButtons("dangerButtons", "danger");
+    setupFilterButtons("domptabiliteButtons", "domptabilite");
+  </script>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const body = document.body;
+        const toggleBtn = document.getElementById('toggle-theme-btn');
+        const iconSun = document.querySelector('.icon-sun');
+        const iconMoon = document.querySelector('.icon-moon');
+
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            body.classList.add(savedTheme);
+            updateIcons(savedTheme === 'night-mode');
+        }
+
+        toggleBtn.addEventListener('click', () => {
+            const isNightMode = body.classList.toggle('night-mode');
+            localStorage.setItem('theme', isNightMode ? 'night-mode' : '');
+            updateIcons(isNightMode);
+        });
+
+        function updateIcons(isNightMode) {
+            if (isNightMode) {
+                iconSun.style.display = 'none';
+                iconMoon.style.display = 'inline';
+            } else {
+                iconSun.style.display = 'inline';
+                iconMoon.style.display = 'none';
+            }
+        }
+    });
+  </script>
+  
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const creatures = document.querySelectorAll(".creature");
+
+    creatures.forEach(creature => {
+      // Crée le bouton "EN SAVOIR +"
+      const btn = document.createElement("button");
+      btn.textContent = "EN SAVOIR +";
+      btn.classList.add("expand-btn");
+
+      // Ajoute le bouton dans le bloc .infos
+      const infos = creature.querySelector(".img");
+      infos.appendChild(btn);
+
+      // Ajoute l'événement de clic
+      btn.addEventListener("click", () => {
+        creature.classList.toggle("expanded");
+        btn.textContent = creature.classList.contains("expanded") ? "RÉDUIRE" : "EN SAVOIR +";
+      });
+    });
+  });
+  </script>
+
+</body>
+</html>
