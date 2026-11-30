@@ -453,6 +453,35 @@
     .night-mode .no-result {
     background: var(--nuit);
     }
+
+	    /***** Boutons haut bas *****/
+.scroll-buttons {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  z-index: 999;
+}
+.scroll-button {
+  width: 50px;
+  height: 50px;
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  cursor: pointer;
+}
+  .scroll-button {
+  background: var(--jour-opacity3);
+  border:none;
+}
+.night-mode .scroll-button {
+  background: var(--nuit-opacity3);
+  color:var(--nuit-texte);
+}
   </style>
 </head>
 <body>
@@ -476,6 +505,9 @@
 <span style="font-family: Lisu Bosa;">
 <sparkle style="font-size:24px; color:#dca30b;"></sparkle> Carte du monde</span>
 </a>
+</div><div class="scroll-buttons">
+  <button class="scroll-button" id="scrollUp"><i class="fa-solid fa-arrow-up"></i></button>
+  <button class="scroll-button" id="scrollDown"><i class="fa-solid fa-arrow-down"></i></button>
 </div>
 
   <div class="bestiaire">
@@ -2247,6 +2279,20 @@
       });
     });
   });
+
+	    /* ---------- Scroll auto ---------- */
+document.addEventListener('DOMContentLoaded', () => {
+  const haut = document.getElementById('scrollUp');
+  const bas = document.getElementById('scrollDown');
+
+  if (haut) haut.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  });
+
+  if (bas) bas.addEventListener('click', () => {
+    window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'auto' });
+  });
+});
   </script>
 
 </body>
